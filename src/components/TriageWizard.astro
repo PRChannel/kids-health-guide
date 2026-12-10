@@ -484,7 +484,7 @@ const breathRef = [
           html += `<label class="throat-option${checked ? ' selected' : ''}">
             <picture>
               <source srcset="${base}/images/throat/${o.img}.webp" type="image/webp" />
-              <img src="${base}/images/throat/${o.img}.png" alt="${o.label}示意图" loading="lazy" decoding="async" width="640" height="640" />
+              <img src="${base}/images/throat/${o.img}.png" alt="${o.label}示意图" loading="lazy" decoding="async" width="400" height="400" />
             </picture>
             <div class="throat-option-caption">${o.label}</div>
             <input type="radio" name="q" value="${o.value}" ${checked ? 'checked' : ''} class="visually-hidden throat-radio" />
