@@ -1,0 +1,61 @@
+---
+interface Props {
+  activeNav?: string;
+}
+const { activeNav = '' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const links = [
+  { href: '', label: '首页', key: 'home' },
+  { href: 'diseases/', label: '疾病百科', key: 'diseases' },
+  { href: 'triage/', label: '快速分诊', key: 'triage' },
+  { href: 'care/', label: '家庭护理', key: 'care' },
+  { href: 'medication/', label: '用药安全', key: 'medication' },
+  { href: 'myths/', label: '常见误区', key: 'myths' },
+  { href: 'doctor-guide/', label: '就医指南', key: 'doctor-guide' },
+  { href: 'references/', label: '参考依据', key: 'references' },
+];
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href={`${base}/`} aria-label="儿童健康家庭指南 首页">
+      <span class="brand-mark" aria-hidden="true">✚</span>
+      <span>儿童健康家庭指南</span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="main-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+    </button>
+
+    <nav class="nav" id="main-nav" aria-label="主导航">
+      {links.map((link) => (
+        <a
+          href={`${base}/${link.href}`}
+          aria-current={activeNav === link.key ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.getAttribute('data-open') === 'true';
+      nav.setAttribute('data-open', String(!open));
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
+    nav.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        nav.setAttribute('data-open', 'false');
+        toggle.setAttribute('aria-expanded', 'false');
+      })
+    );
+  }
+</script>

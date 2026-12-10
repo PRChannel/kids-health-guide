@@ -1,0 +1,167 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ThroatGallery from '../../components/ThroatGallery.astro';
+import LungSounds from '../../components/LungSounds.astro';
+import SourcesList from '../../components/SourcesList.astro';
+
+export async function getStaticPaths() {
+  const diseases = await getCollection('diseases');
+  return diseases.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL;
+const showThroat = entry.id === 'viral-cold' || entry.id === 'bacterial-cold' || entry.id === 'rhinitis';
+const showLung = entry.id === 'pneumonia' || entry.id === 'bronchitis';
+---
+
+<BaseLayout
+  title={`${entry.data.title} · 儿童健康家庭指南`}
+  description={entry.data.summary}
+  activeNav="diseases"
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href={`${base}/`}>首页</a><span>/</span>
+        <a href={`${base}/diseases/`}>疾病百科</a><span>/</span>
+        {entry.data.shortTitle}
+      </div>
+      <div class="hero-title-row">
+        <span class="hero-icon" aria-hidden="true">{entry.data.icon}</span>
+        <div>
+          <h1>{entry.data.title}</h1>
+          <p>{entry.data.summary}</p>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <span class="meta-chip">{entry.data.category}</span>
+        {entry.data.duration && <span class="meta-chip">⏱ 常见病程：{entry.data.duration}</span>}
+        {entry.data.updated && <span class="meta-chip">更新于 {entry.data.updated.toLocaleDateString('zh-CN')}</span>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <article class="prose">
+        <Content />
+        <SourcesList ids={entry.data.sources.join(',')} />
+      </article>
+
+      <aside class="sidebar">
+        <div class="toc-card">
+          <h3>本页内容</h3>
+          <nav id="toc"></nav>
+        </div>
+        <div class="sidebar-disclaimer">
+          <strong>⚠️ 记住这条</strong>
+          <p>看不懂、拿不准、孩子精神差，就去医院。别让"再观察看看"耽误了。</p>
+          <a href={`${base}/doctor-guide/`}>什么时候该就医 →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {showThroat && (
+    <section class="section-sm section-tinted">
+      <div class="container">
+        <ThroatGallery />
+      </div>
+    </section>
+  )}
+
+  {showLung && (
+    <section class="section-sm section-tinted">
+      <div class="container">
+        <LungSounds />
+      </div>
+    </section>
+  )}
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="disclaimer">
+        <strong>免责声明：</strong>本页内容仅供健康科普参考，不构成诊断或治疗建议，不能替代专业医疗意见。每个孩子情况不同，具体用药与处理请遵医嘱。紧急情况请拨打 120。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // 自动生成目录
+  const article = document.querySelector('.prose');
+  const toc = document.getElementById('toc');
+  if (article && toc) {
+    const headings = article.querySelectorAll('h2');
+    if (headings.length) {
+      headings.forEach((h, i) => {
+        if (!h.id) h.id = `section-${i + 1}`;
+        const a = document.createElement('a');
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent || '';
+        toc.appendChild(a);
+      });
+    } else {
+      toc.innerHTML = '<span style="color:#7a8b8a;font-size:13px">暂无小节</span>';
+    }
+  }
+</script>
+
+<style>
+  .hero-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .hero-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 62px;
+    height: 62px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    font-size: 34px;
+  }
+
+  .hero-title-row h1 { margin-bottom: 8px; }
+  .hero-title-row p { font-size: 16.5px; }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .meta-chip {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+
+  .section-tinted {
+    background: white;
+    border-block: 1px solid var(--ink-200);
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .sidebar { grid-template-columns: 1fr; }
+    .hero-title-row { gap: 12px; }
+    .hero-icon { flex-basis: 52px; height: 52px; font-size: 28px; }
+  }
+</style>

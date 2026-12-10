@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SourceCite from '../components/SourceCite.astro';
+import SourcesList from '../components/SourcesList.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="家庭护理怎么做 · 儿童健康家庭指南"
+  description="鼻腔清洁、拍背排痰、正确擤鼻、退热——每一步怎么做、做到什么程度算到位、哪些情况别做。家长能照着做的操作指南。"
+  activeNav="care"
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href={`${base}/`}>首页</a><span>/</span>家庭护理</div>
+      <h1>家庭护理，怎么做才到位</h1>
+      <p>这里不写"用盐水洗洗鼻子"这种等于没说的话。每一步都告诉你：拿什么工具、怎么操作、做到什么样才算有效、哪些情况千万别做。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <article class="prose care-prose">
+
+        <!-- ============ 鼻腔清洁 ============ -->
+        <h2 id="nose">鼻腔清洁：不是喷一喷就完了</h2>
+
+        <div class="key-idea">
+          <strong>核心逻辑</strong>
+          <p>鼻涕黏在鼻腔里，光在鼻孔口喷两下、揉一揉是洗不干净的。真正有效的是三步：<b>先喷湿泡软 → 再用洗鼻器冲到水从另一边流出来 → 最后把余水吸掉</b>。判断有没有洗干净，就看一件事——<b>有没有水（带着鼻涕）从另一侧鼻孔流出来</b>。只进不出，等于白洗。<SourceCite ids="uri-consensus" /></p>
+        </div>
+
+        <h3>第一步：准备——先洗手，选对工具和盐水</h3>
+
+        <p><strong>先把手洗干净。</strong>然后按孩子的年龄选工具——工具选错了，要么洗不干净，要么容易呛咳、伤耳朵。</p>
+
+        <table>
+          <thead>
+            <tr><th>年龄</th><th>推荐工具</th><th>关键点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>< 6 个月</td><td>不建议冲洗；只用细雾喷鼻或滴鼻 + 吸鼻器</td><td>这个月龄口腔呼吸反射没建立，冲洗有误吸风险。鼻塞明显请就医。</td></tr>
+            <tr><td>6 个月–1 岁</td><td>细雾喷雾 / 滴鼻剂 + 吸鼻器</td><td>喷雾温和均匀；滴鼻每侧 1–2 滴，软化后再吸。</td></tr>
+            <tr><td>1–3 岁</td><td>注射器式（软硅胶头）或电动喷雾</td><td>注射器推入量可控，适合能坐稳的幼儿。</td></tr>
+            <tr><td>3–5 岁</td><td>软瓶挤压式洗鼻器</td><td>力度家长可控，先在小孩子身上试出合适力度。</td></tr>
+            <tr><td>5 岁以上 / 能配合</td><td>洗鼻壶、挤压瓶、电动洗鼻器</td><td>清洁力最强，但需要孩子能配合张口呼吸、不仰头。</td></tr>
+          </tbody>
+        </table>
+
+        <p><strong>盐水怎么选：</strong></p>
+        <table>
+          <thead>
+            <tr><th>情况</th><th>用什么</th><th>用多久</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>日常清洁、轻微鼻塞</td><td>等渗盐水（0.9%）</td><td>可长期日常护理</td></tr>
+            <tr><td>急性期鼻塞重、鼻涕黄稠</td><td>高渗盐水（1.5%–3%，儿童一般不超过 2.3%）</td><td><b>短期</b>：水肿和分泌物多时用，症状好转、或有灼热刺痛就换回等渗；不建议连续超过 4 周</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-amber">
+          <strong>三件事必须做对：</strong>① 水温用室温或接近体温（约 20–37℃，不冰不烫，别超过 40℃），太冷太烫都会影响鼻腔纤毛；② 用水必须是无菌水、蒸馏水或<b>煮沸后放凉的水</b>，绝不直接用自来水；③ 最好用<b>专用洗鼻盐</b>按说明配比，别用家里加碘食盐自己瞎兑，浓度不准反而伤黏膜。
+        </div>
+
+        <p><strong>时机：</strong>饭后 1 小时再洗，别刚吃完就洗，容易诱发呕吐。孩子要清醒、情绪稳定。</p>
+
+        <h3>第二步：喷高渗盐水，等 1–2 分钟（泡软）</h3>
+
+        <ol class="steps">
+          <li>
+            <div class="step-head"><span class="step-num">1</span><strong>摆好姿势</strong></div>
+            <p>小婴儿侧躺，或平躺把床头垫高约 30°，头偏向一侧；能坐的孩子坐着、身体稍前倾。<b>不要仰头。</b></p>
+          </li>
+          <li>
+            <div class="step-head"><span class="step-num">2</span><strong>喷上方那侧鼻孔</strong></div>
+            <p>哪侧鼻孔朝上就喷哪侧。喷雾朝鼻腔外侧壁（鼻翼方向）喷，<b>不要对着鼻中隔</b>（中间那道隔墙）猛喷，容易鼻出血。按产品说明喷 1–2 下；滴鼻的话每侧 1–2 滴。</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="step-num">3</span><strong>等 1–2 分钟，别急着冲</strong></div>
+            <p>这是关键的一步。让高渗盐水把干硬的鼻痂泡软、把黏稠鼻涕稀释、把水肿的黏膜收一收。等这几分钟，后面的冲洗才冲得出来。另一侧同样处理。</p>
+          </li>
+        </ol>
+
+        <h3>第三步：用洗鼻器冲洗，冲到"出水"为止</h3>
+
+        <ol class="steps">
+          <li>
+            <div class="step-head"><span class="step-num">4</span><strong>头前倾、张口呼吸</strong></div>
+            <p>身体直立、头向前倾约 30°–45°，头偏向一侧，<b>张开嘴用嘴呼吸</b>，可以发"啊"的音。别用鼻子吸气，别吞咽，别说话——仰头或闭嘴用鼻呼吸容易呛咳、让水流进喉咙。</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="step-num">5</span><strong>从堵得更重的一侧开始冲</strong></div>
+            <p>把洗鼻器轻轻放进上方鼻孔，喷头对准鼻腔外侧壁，用均匀轻柔的力度推入/挤压盐水，让水从<b>另一侧鼻孔或嘴里流出来</b>，流进嘴里的吐掉即可。然后换另一侧，同样操作。</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="step-num">6</span><strong>看"出水"——这是洗干净的唯一标准</strong></div>
+            <p>刚开始流出来的往往是带着鼻涕的浑水，继续冲，直到流出来的水变清、量也够了，才说明这一侧冲通了。<b>只进不出、或者只从原鼻孔流回来，就还没洗干净。</b>小婴儿有效冲洗需要的液体量至少是鼻腔容量的 3 倍，所以量太少也不够。</p>
+          </li>
+        </ol>
+
+        <div class="callout callout-red">
+          <strong>力度宁轻勿猛。</strong>不是冲得越用力越干净。压力过大，会把鼻腔里的分泌物和细菌通过咽鼓管压进中耳，引起中耳炎。以孩子"不刺痛、不酸胀、不呛咳"为准。孩子剧烈哭闹或不配合时，先停下，别硬按着洗。
+        </div>
+
+        <h3>第四步：吸出余水 + 收尾</h3>
+
+        <ol class="steps">
+          <li>
+            <div class="step-head"><span class="step-num">7</span><strong>低头沥干，再吸出来</strong></div>
+            <p>冲完后让孩子头前倾、鼻尖朝下，把残余盐水自然沥出。婴幼儿用吸鼻器轻轻把余水和分泌物吸出来；大一点的孩子可以轻轻擤掉。这一步别省——鼻腔里留着水，孩子一样不舒服。</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="step-num">8</span><strong>擤鼻要一侧一侧来</strong></div>
+            <p>按住一侧鼻孔，轻轻擤另一侧，换边重复。<b>不要捏住两侧同时用力猛擤</b>，压力会把分泌物压进中耳。擦干鼻子周围皮肤，避免反复擦导致皮肤破损。</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="step-num">9</span><strong>器具清洁，记录频率</strong></div>
+            <p>洗鼻器每次用完拆开清洗、晾干，专人专用，定期更换。如果还要用鼻喷药，<b>间隔 10–15 分钟</b>再用。急性期一般每天 2–3 次、持续 1–2 周；症状好转就减到每天 1 次或按需。<b>别天天过度洗</b>——洗太勤反而会刺激鼻黏膜、影响纤毛的正常清理功能，按需要洗即可。（注意：<b>药物性鼻炎</b>是鼻用减充血剂如羟甲唑啉、萘甲唑啉连续用几天以上引起的，和盐水洗鼻不是一回事。）</p>
+          </li>
+        </ol>
+
+        <div class="danger-box">
+          <h3>⛔ 这些情况先别洗，或先问医生</h3>
+          <ul>
+            <li><b>6 个月以下</b>婴儿不做鼻腔冲洗</li>
+            <li>正在<b>流鼻血</b>，或鼻腔有创面、结痂没长好</li>
+            <li><b>中耳炎发作期</b>、耳朵不舒服或鼓膜有问题</li>
+            <li>鼻部手术后、头部外伤恢复期</li>
+            <li><b>怀疑鼻腔里有异物</b>（孩子一侧流臭涕、出血要想到）</li>
+            <li>有吞咽功能障碍、凝血功能异常、屏气发作、胃食管反流——需医生评估</li>
+            <li>操作中出现<b>呛咳、耳痛、鼻出血</b>，立即停止</li>
+          </ul>
+          <p style="margin:12px 0 0;font-size:13.5px;">方法依据：《鼻腔盐水冲洗在儿童上呼吸道感染的应用专家共识（2023版）》<SourceCite ids="uri-consensus" />。本页为护理科普，不能替代医生的面诊和指导。</p>
+        </div>
+
+        <!-- ============ 拍背排痰 ============ -->
+        <h2 id="back">拍背排痰：四个要点</h2>
+
+        <p>拍背是为了帮痰液松动、往大气道走，好咳出来。拍得不对没效果，孩子还难受。记住四个要点：</p>
+
+        <ol class="steps">
+          <li>
+            <div class="step-head"><span class="step-num">1</span><strong>时机</strong></div>
+            <p>餐后 <b>1 小时内不要拍</b>，睡前也别拍，容易吐。孩子情绪平稳、清醒时拍。</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="step-num">2</span><strong>手型：空心掌</strong></div>
+            <p>手掌弓起来呈空心状（像捧着水），<b>不是平板掌拍</b>。空心掌拍下去是震动，不会打疼孩子。</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="step-num">3</span><strong>方向：由下往上、由外往内</strong></div>
+            <p>从背部下方往上方、从两侧往中间拍，让痰往大气道集中。<b>避开脊柱</b>，别拍肾区。让孩子趴在你肩上或腿上，头略低。</p>
+          </li>
+          <li>
+            <div class="step-head"><span class="step-num">4</span><strong>力度和频率</strong></div>
+            <p>力度以孩子不哭闹、不疼为准，不是越重越有效。每次 5–10 分钟，每天 2–3 次即可。孩子明显抗拒就停。</p>
+          </li>
+        </ol>
+
+        <!-- ============ 退热 ============ -->
+        <h2 id="fever">退热：先看孩子，再看数字</h2>
+
+        <p>退烧的目的是<b>让孩子舒服一点</b>，不是非要把体温压到 37℃ 以下。孩子精神好、能吃喝能玩，即使有点烧也不用急着吃药；精神差、明显难受，即使体温不算很高也可以用药。<SourceCite ids="nice-ng143,fever-consensus" /></p>
+
+        <ul>
+          <li><strong>对乙酰氨基酚混悬液</strong>：2 月龄以上；<strong>布洛芬混悬液</strong>：6 月龄以上。都买儿童剂型、按体重算剂量，别用成人片剂/胶囊，也别按"毫升数"套用别人的经验。<SourceCite ids="nmpa-fever-guide,drug-label" /></li>
+          <li><strong>不要捂汗</strong>：穿盖太多不利散热，小婴儿尤其危险；<strong>不要用酒精擦浴</strong>：有吸收中毒风险。<SourceCite ids="fever-consensus" /></li>
+          <li><strong>不要自行交替用两种退烧药</strong>，容易记错时间剂量导致过量。</li>
+          <li>记录每次用药的<strong>药名、剂量、时间</strong>，就医时给医生看。</li>
+        </ul>
+
+        <p>具体剂量、间隔、误区和家庭药箱，见 <a href={`${base}/medication/`}>用药安全专页 →</a></p>
+
+        <SourcesList ids="uri-consensus,nice-ng143,fever-consensus,nmpa-fever-guide,drug-label,nasal-spray-label" />
+
+      </article>
+
+      <aside class="sidebar">
+        <div class="toc-card">
+          <h3>本页内容</h3>
+          <nav>
+            <a href="#nose">鼻腔清洁（完整流程）</a>
+            <a href="#back">拍背排痰</a>
+            <a href="#fever">退热</a>
+          </nav>
+        </div>
+        <div class="sidebar-disclaimer">
+          <strong>⚠️ 重要</strong>
+          <p>护理操作以孩子安全、配合为前提。方法是通用的科普，具体操作请结合孩子年龄和医生建议。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="disclaimer">
+        <strong>免责声明：</strong>本页为家庭护理科普，依据公开的儿科专家共识与医院健康宣教整理，不能替代医生面诊。孩子有基础疾病、年龄过小、操作中出现异常，或你拿不准时，请先咨询医生。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .danger-box { margin-top: 1.5em; }
+
+</style>

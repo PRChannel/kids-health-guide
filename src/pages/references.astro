@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sources, sourceGroups, sourceNo } from '../data/sources';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="参考依据与来源 · 儿童健康家庭指南"
+  description="本站医学内容所依据的指南、专家共识、官方文件与权威工具书，逐条列明供核对。"
+  activeNav=""
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href={`${base}/`}>首页</a><span>/</span>参考依据</div>
+      <h1>参考依据与来源</h1>
+      <p>每一条健康建议都应当可被追溯。这里列出本站内容所依据的权威资料，供你逐条核对。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:900px">
+      <div class="ref-intro prose">
+        <h2 id="howto">我们怎么处理"依据"这件事</h2>
+        <ul>
+          <li><strong>每条结论标注来源</strong>：正文里出现具体数值、用药建议或护理步骤时，后面会跟一个 〔数字〕 角标，点击就跳到本页对应条目。</li>
+          <li><strong>只写核实到的</strong>：每一条依据都写明机构、年份和出处；找不到确切出处的说法，我们按"常识性表述"处理，不编造文献。</li>
+          <li><strong>承认局限</strong>：医学知识会更新，指南之间也可能有差异。本站是科普整理，不是诊疗指南；最终判断请以接诊医生和手中药品说明书为准。</li>
+        </ul>
+        <div class="callout callout-amber">
+          <strong>关于口径差异：</strong>不同指南对同一数值（如发热阈值、呼吸频率上限）可能给出略有不同的标准。本站优先采用国内权威指南与国家药监局文件；涉及国际通行标准时会在条目中说明来源，供你了解差异存在。
+        </div>
+      </div>
+
+      {sourceGroups.map((group) => {
+        const items = sources.filter((s) => s.type === group.key);
+        if (!items.length) return null;
+        return (
+        <div class="ref-group">
+          <div class="ref-group-head">
+            <h2>{group.label}</h2>
+            <p>{group.desc}</p>
+          </div>
+          <ol class="ref-list">
+            {items.map((s) => (
+            <li id={s.id} class="ref-item">
+              <div class="ref-num">{sourceNo(s.id)}</div>
+              <div class="ref-content">
+                <h3>{s.name}</h3>
+                <div class="ref-meta">
+                  <span>{s.org}</span>
+                  <span>{s.year}</span>
+                  {s.journal && <span class="ref-journal">{s.journal}</span>}
+                </div>
+                <p class="ref-supports"><strong>本站哪些内容依据它：</strong>{s.supports}</p>
+                {s.level && <p class="ref-level">{s.level}</p>}
+                {s.url && <a class="ref-link" href={s.url} target="_blank" rel="noopener noreferrer">查看原文出处 ↗</a>}
+              </div>
+            </li>
+            ))}
+          </ol>
+        </div>
+        );
+      })}
+
+      <div class="ref-footnote prose">
+        <h2 id="limits">使用说明与局限</h2>
+        <ul>
+          <li>本站为<strong>健康科普</strong>，不是医疗机构，不提供诊断、处方或个体化治疗方案。</li>
+          <li>来源条目中的链接可能随网站调整而失效；文献题录以发布机构官方版本为准。</li>
+          <li>如发现引用错误或内容过时，欢迎通过项目仓库提出 issue，我们会核实后更正。</li>
+        </ul>
+        <p><a href={`${base}/about/#disclaimer`}>查看完整免责声明 →</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .ref-intro { max-width: none; margin-bottom: 48px; }
+  .ref-group { margin-bottom: 52px; }
+  .ref-group-head { margin-bottom: 20px; }
+  .ref-group-head h2 {
+    font-size: 24px; font-weight: 800; color: var(--ink-900); margin: 0 0 6px;
+    padding-left: 14px; border-left: 4px solid var(--brand-500); line-height: 1.3;
+  }
+  .ref-group-head p { margin: 0; font-size: 14px; color: var(--ink-500); }
+  .ref-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: none; }
+  .ref-item {
+    display: grid; grid-template-columns: 40px 1fr; gap: 16px;
+    background: white; border: 1px solid var(--ink-200); border-radius: var(--radius);
+    padding: 20px 22px; box-shadow: var(--shadow-sm); scroll-margin-top: 92px;
+  }
+  .ref-num {
+    width: 34px; height: 34px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--brand-100); color: var(--brand-700);
+    font-weight: 800; font-size: 15px; line-height: 1;
+  }
+  .ref-content h3 { font-size: 16px; margin: 2px 0 8px; color: var(--ink-900); line-height: 1.5; }
+  .ref-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink-500); margin-bottom: 10px; }
+  .ref-journal { flex-basis: 100%; color: var(--ink-600); }
+  .ref-supports { margin: 0 0 8px; font-size: 14px; line-height: 1.7; color: var(--ink-700); }
+  .ref-supports strong { color: var(--brand-700); }
+  .ref-level { margin: 0 0 8px; font-size: 13px; line-height: 1.6; color: var(--ink-500); }
+  .ref-link { font-size: 13.5px; font-weight: 700; color: var(--brand-700); }
+  .ref-footnote { max-width: none; margin-top: 40px; padding-top: 8px; }
+  @media (max-width: 640px) {
+    .ref-item { grid-template-columns: 32px 1fr; gap: 12px; padding: 16px; }
+    .ref-num { width: 28px; height: 28px; font-size: 13px; }
+  }
+</style>

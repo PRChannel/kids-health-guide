@@ -1,0 +1,182 @@
+---
+const base = import.meta.env.BASE_URL;
+
+interface ThroatItem {
+  key: string;
+  title: string;
+  img: string;
+  look: string;
+  means: string;
+  tone: 'normal' | 'viral' | 'bacterial' | 'herpangina';
+}
+
+const items: ThroatItem[] = [
+  {
+    key: 'normal',
+    title: '正常咽喉',
+    img: `${base}/images/throat/normal.png`,
+    look: '淡粉色、表面光滑，扁桃体不大，没有红肿或分泌物。',
+    means: '通常说明没有明显的急性咽部感染。',
+    tone: 'normal',
+  },
+  {
+    key: 'viral',
+    title: '病毒性咽炎',
+    img: `${base}/images/throat/viral.png`,
+    look: '咽部弥漫性发红、轻度肿胀，扁桃体可能肿大但表面干净，没有白色脓点。',
+    means: '多见于普通感冒，通常 3–5 天自行好转，以对症护理为主。',
+    tone: 'viral',
+  },
+  {
+    key: 'bacterial',
+    title: '细菌性扁桃体炎',
+    img: `${base}/images/throat/bacterial.png`,
+    look: '扁桃体明显肿大，表面可见黄白色脓点或脓苔，常伴高热、咽痛明显、颈部淋巴结肿。',
+    means: '可能需要用抗生素，但需要医生判断，不要自行用药。',
+    tone: 'bacterial',
+  },
+  {
+    key: 'herpangina',
+    title: '疱疹性咽峡炎',
+    img: `${base}/images/throat/herpangina.png`,
+    look: '软腭、咽峡部可见多个小疱疹或浅溃疡，周围发红，孩子常因咽痛拒绝进食。',
+    means: '多为病毒感染，有传染性，注意隔离与补水，通常 1 周左右自愈。',
+    tone: 'herpangina',
+  },
+];
+---
+
+<section class="throat-gallery" id="throat" aria-labelledby="throat-title">
+  <div class="gallery-head">
+    <h2 id="throat-title">咽喉长什么样，分别说明什么？</h2>
+    <p>让孩子张大嘴说"啊"，在光线充足处拍一张清晰的咽喉照片，对照下面的示意图。注意：<strong>示意图用于帮助识别，真实情况因人而异</strong>。各类咽部表现的意义依据《儿童 A 族链球菌咽扁桃体炎临床诊疗专家共识（2025）》及默沙东诊疗手册的鉴别诊断<a class="cite" href={`${base}/references/#gas-consensus`} title="依据：儿童A族链球菌咽扁桃体炎专家共识 2025">〔3〕</a><a class="cite" href={`${base}/references/#msd-manual`} title="依据：默沙东诊疗手册">〔20〕</a></p>
+  </div>
+
+  <div class="gallery-grid">
+    {items.map((item) => (
+      <article class={`throat-card throat-${item.tone}`}>
+        <div class="throat-img-wrap">
+          <img src={item.img} alt={`${item.title}示意图`} loading="lazy" />
+          <span class="throat-badge">{item.title}</span>
+        </div>
+        <div class="throat-body">
+          <div class="throat-row">
+            <span class="row-label">看到什么</span>
+            <p>{item.look}</p>
+          </div>
+          <div class="throat-row">
+            <span class="row-label">可能说明</span>
+            <p>{item.means}</p>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="gallery-note">
+    ⚠️ 拍照时不要强行压舌造成呕吐；看不清、孩子不配合，或拿不准时，直接就医更稳妥。咽部外观<strong>不能单独作为诊断依据</strong>，要结合发热、咳嗽、精神状态一起看。
+  </p>
+</section>
+
+<style>
+  .throat-gallery { margin-block: 56px; }
+
+  .gallery-head h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ink-900);
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .gallery-head p {
+    color: var(--ink-600);
+    margin: 0 0 28px;
+    max-width: 70ch;
+    font-size: 14px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+  }
+
+  .throat-card {
+    background: white;
+    border: 1px solid var(--ink-200);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .throat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+  .throat-img-wrap {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    background: var(--brand-50);
+    overflow: hidden;
+  }
+
+  .throat-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .throat-badge {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--brand-700);
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .throat-body { padding: 18px; }
+
+  .throat-row + .throat-row {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--ink-200);
+  }
+
+  .row-label {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    padding: 2px 9px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+
+  .throat-row p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-700);
+  }
+
+  .gallery-note {
+    margin-top: 22px;
+    background: var(--amber-50);
+    border: 1px solid var(--amber-100);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: #7a5208;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .gallery-head h2 { font-size: 22px; }
+  }
+</style>

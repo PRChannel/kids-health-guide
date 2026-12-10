@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: string;
+}
+
+const {
+  title = '儿童健康家庭指南 · 常见呼吸道疾病识别与应对',
+  description = '帮助家长在家识别、处理儿童常见呼吸道疾病（病毒感冒、细菌感冒、肺炎、支气管炎、鼻炎），了解用药安全与就医时机。内容仅供科普参考，不能替代医生诊断。',
+  activeNav = '',
+} = Astro.props;
+
+// site 仍是占位用户名时，不输出 canonical / og:url，避免生成指向错误域名的绝对链接
+const siteConfigured = Astro.site && !Astro.site.hostname.includes('your-github-username');
+const canonicalURL = siteConfigured ? new URL(Astro.url.pathname, Astro.site) : null;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1f9e57" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+    <title>{title}</title>
+
+    {/* 社交分享与规范链接：site 配置为真实域名后才输出绝对 URL */}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {canonicalURL && <link rel="canonical" href={canonicalURL.href} />}
+    {canonicalURL && <meta property="og:url" content={canonicalURL.href} />}
+  </head>
+  <body>
+    <Header activeNav={activeNav} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

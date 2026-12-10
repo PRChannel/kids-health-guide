@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SourceCite from '../components/SourceCite.astro';
+import SourcesList from '../components/SourcesList.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="常见误区 · 儿童健康家庭指南"
+  description="普通感冒要不要吃药、咽喉白点是不是细菌、有痰要不要吃化痰药、肺炎是不是感冒拖出来的——把这些常见误区一次讲清。"
+  activeNav="myths"
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href={`${base}/`}>首页</a><span>/</span>常见误区</div>
+      <h1>这些说法，该改改了</h1>
+      <p>很多育儿常识是"听起来很对，其实经不起推敲"。这一页挑四个最常见的误区，讲清楚错在哪、正确做法是什么。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container article-layout">
+      <article class="prose myths-prose">
+
+        <!-- ============ 误区一 ============ -->
+        <h2 id="cold">误区一：感冒要吃药压下去，不然会拖成肺炎</h2>
+
+        <div class="compare">
+          <div class="compare-no">
+            <span class="cmp-label">常见想法</span>
+            <p>感冒了得赶紧吃药"压回去"，不吃药就会往下走、变成肺炎。</p>
+          </div>
+          <div class="compare-yes">
+            <span class="cmp-label">实际情况</span>
+            <p>普通感冒是病毒感染，<b>自限</b>——靠自身免疫就好，通常 7–10 天（儿童可到 10 天、甚至两周）。<b>没有药能缩短这个过程</b>，吃药只是让症状好受点。<SourceCite ids="common-cold-nature" />"不吃药拖成肺炎"是因果倒置：肺炎一开始就是肺炎，只是早期像感冒（见误区四）。<SourceCite ids="cap-2019" /></p>
+          </div>
+        </div>
+
+        <p>所以普通流鼻涕、不发烧、精神好的感冒，<b>不吃药是正确选择，不是拖延</b>。原则就一句：能不吃就不吃，能少吃就少吃，能吃药就不打针。</p>
+
+        <div class="callout callout-amber">
+          <strong>关于豉翘清热颗粒</strong>：这是中成药，说明书功能主治为中医证型（如"风热感冒夹滞"），与普通感冒的西医病程不是一回事；目前缺乏高质量的循证证据证明它能缩短普通感冒病程。<SourceCite ids="common-cold-nature" />不是不能吃，但它是"可选"而非"必需"，更不是不吃就会加重。孩子精神好、吃得下、睡得安稳时，不必为了"做点什么"而吃药。
+        </div>
+
+        <p>也常有人问"风寒感冒、风热感冒"和病毒/细菌是不是一回事：这是中医按症状表现做的归纳（怕冷重、清涕多偏"风寒"，咽痛、黄稠涕偏"风热"），与西医的病原诊断不是同一套标准，不能凭它判断要不要用抗生素；中成药讲究辨证，是否使用请遵医嘱。<SourceCite ids="tcm-cold" /></p>
+
+        <p><strong>那什么时候才吃药、什么时候必须去医院？</strong></p>
+        <ul>
+          <li>症状轻微：不吃药，保证休息和水分，洗鼻、保持湿度即可。</li>
+          <li>明显不舒服：单一成分对症——发热/疼痛用对乙酰氨基酚混悬液（2 月龄+）或布洛芬混悬液（6 月龄+），不用成人片剂/胶囊<SourceCite ids="nmpa-fever-guide" />；鼻塞用生理盐水洗鼻；1 岁以上可用少量蜂蜜缓解夜间咳嗽（1 岁以下禁用，防肉毒杆菌）<SourceCite ids="cough-guide" />。</li>
+          <li><b>不建议自行给儿童吃复方感冒药</b>，低龄儿童尤其要避免——成分叠加、副作用明确。<SourceCite ids="nmpa-fever-guide" /></li>
+          <li>出现这些信号立刻就医：呼吸费力或急促、腋温反复到 39.1℃ 以上（高热）持续超过 3 天、精神变差或叫不醒、拒食拒水、鼻塞 10 天不好、咳嗽超过 2 周、咽痛严重。</li>
+        </ul>
+
+        <!-- ============ 误区二 ============ -->
+        <h2 id="throat">误区二：咽喉有白点，就是细菌感染</h2>
+
+        <div class="compare">
+          <div class="compare-no">
+            <span class="cmp-label">常见想法</span>
+            <p>嗓子红肿、有白点或脓疱，一看就是细菌，得用抗生素（头孢之类）。</p>
+          </div>
+          <div class="compare-yes">
+            <span class="cmp-label">实际情况</span>
+            <p><b>白点/渗出不是细菌的专属证据。</b>腺病毒、EB 病毒（传染性单核细胞增多症）、疱疹性咽峡炎都能在扁桃体或咽部出现白色渗出，而抗生素对它们完全无效。单纯"看见白点"就上抗生素，有相当比例是错的。<SourceCite ids="gas-consensus,msd-manual" /></p>
+          </div>
+        </div>
+
+        <p><strong>那靠什么判断？看"组合信号"，而不是看某一个白点：</strong></p>
+        <table>
+          <thead>
+            <tr><th>更像病毒（不用抗生素）</th><th>更像 A 族链球菌（可能需要）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>流鼻涕、咳嗽、声音嘶哑</td><td><b>突然</b>咽痛、发热</td></tr>
+            <tr><td>口腔溃疡、结膜炎</td><td><b>没有咳嗽</b></td></tr>
+            <tr><td>症状是慢慢来的</td><td>颈前淋巴结肿大、按压痛</td></tr>
+            <tr><td>精神尚可，吃睡受影响不大</td><td>扁桃体红肿有明显渗出</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-amber">
+          <strong>确诊靠检测，不靠肉眼。</strong>真正需要抗生素的是 A 族链球菌咽扁桃体炎，确诊要做<b>快速抗原检测或咽培养</b>——快速检测特异性强，阴性时有时还要补做培养。<SourceCite ids="gas-consensus" />医生看一眼就开抗生素，凭的是经验判断，但不是最可靠的方式；你也可以在就诊时问一句："需要做链球菌检测吗？"
+        </div>
+
+        <p><strong>关于抗生素，再纠正两点：</strong></p>
+        <ul>
+          <li><b>用就够疗程：</b>确诊链球菌后首选青霉素类（或阿莫西林），疗程 <b>10 天</b>。目的是彻底清除细菌、预防风湿热等并发症——<b>症状好转也不能自己停药</b>。</li>
+          <li><b>换药不是因为"怕耐药"。</b>真正的原因通常是：治疗 48–72 小时仍无改善，医生重新评估——可能是细菌耐药、罕见病原、合并症（如脓胸）、混合感染，或吃药不规律。而且 2025 版共识已<b>不推荐把阿奇霉素等大环内酯类当常规替代</b>（国内耐药率高）。<SourceCite ids="gas-consensus" />防耐药的正确做法是：不该用时别用，该用时用足疗程。</li>
+        </ul>
+
+        <!-- ============ 误区三 ============ -->
+        <h2 id="phlegm">误区三：有痰就要吃化痰药</h2>
+
+        <div class="compare">
+          <div class="compare-no">
+            <span class="cmp-label">常见想法</span>
+            <p>喉咙有痰、呼噜响，就得吃点"化痰药"把痰化掉，不然咳不出来。</p>
+          </div>
+          <div class="compare-yes">
+            <span class="cmp-label">实际情况</span>
+            <p>儿童急性咳嗽，权威指南的原则是"<b>三不</b>"：不常规用抗菌药、<b>不常规用祛痰药</b>、不常规用止咳药——这几条都得到最高级别证据支持。理由是：目前<b>没有祛痰药对儿童咳嗽"有效且安全"的明确证据</b>。<SourceCite ids="cough-guide" /></p>
+          </div>
+        </div>
+
+        <p>医生可能开的<b>氨溴索</b>（如沐舒坦），机制上能稀释痰液，但儿童疗效证据很薄，说明书也多要求 2 岁以下需医生指导。还有一种<b>氨溴特罗</b>（如易坦静）是复方，额外含支气管舒张剂（克仑特罗），可能引起心慌、手抖，普通感冒咳嗽更不建议用。</p>
+
+        <p><strong>那有痰怎么办？</strong>痰本身是身体清除呼吸道异物和病原的方式，咳嗽是保护反射，不是要消灭的敌人。真正有用的是：</p>
+        <ul>
+          <li>多喝温热液体（温水、汤），能稀释痰液、让孩子舒服；</li>
+          <li>1 岁以上可给少量蜂蜜缓解夜间咳嗽；</li>
+          <li>保持室内湿度 40%–60%，洗鼻减轻鼻涕倒流；</li>
+          <li>仔细观察、耐心等待——大多数儿童急性咳嗽是自限的，超过 50% 会持续 10 天以上，只要没有重伤、梗阻、异物等情况，观察等待就是对的。<SourceCite ids="cough-guide" /></li>
+        </ul>
+
+        <!-- ============ 误区四 ============ -->
+        <h2 id="pneumonia">误区四：肺炎是感冒拖出来的，而且没特效药</h2>
+
+        <div class="compare">
+          <div class="compare-no">
+            <span class="cmp-label">常见想法</span>
+            <p>感冒一直不好、拖久了，就"拖成肺炎"了；肺炎基本没特效药，只能扛。</p>
+          </div>
+          <div class="compare-yes">
+            <span class="cmp-label">实际情况</span>
+            <p><b>肺炎本身就是肺炎，只是早期伪装成感冒，并不是感冒"拖"成的。</b>肺炎早期常有几天轻度上呼吸道感染的前驱期，当时看起来就是感冒；诊疗规范也指出，支原体肺炎或细菌性肺炎早期肺部可无湿啰音。真正的问题不是"拖"，而是早期没认出来。<SourceCite ids="cap-2019" /></p>
+          </div>
+        </div>
+
+        <p><strong>但"没有特效药"这句话，要分病原看：</strong></p>
+        <table>
+          <thead>
+            <tr><th>病原</th><th>有没有针对性治疗</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>病毒性肺炎（多数）</td><td>除流感、巨细胞病毒外，确实<b>没有特效抗病毒药</b>，以支持治疗为主</td></tr>
+            <tr><td>流感</td><td>有奥司他韦、玛巴洛沙韦等，<b>起病 48 小时内用效果最好</b><SourceCite ids="flu-plan-2025,flu-antiviral-2025" /></td></tr>
+            <tr><td>细菌性（如肺炎链球菌）</td><td>有抗生素，按年龄、接种史分层选药，属于对因治疗</td></tr>
+            <tr><td>支原体（5 岁以上常见）</td><td><b>青霉素、头孢无效</b>（支原体没有细胞壁），需用大环内酯类等药物治疗<SourceCite ids="cap-2019" /></td></tr>
+          </tbody>
+        </table>
+
+        <p>这里要特别提醒：<b>流感不是普通感冒，而是另一种病</b>。它起病急、高热、全身酸痛明显，抗病毒治疗有 48 小时的黄金窗口，把它当"重感冒"在家扛最容易错过时间。怎么区分、为什么要尽早，见<a href={`${base}/diseases/flu/`}>流感专页</a>。<SourceCite ids="flu-plan-2025,flu-antiviral-2025" /></p>
+
+        <p><strong>所以正确做法不是"等到严重"，而是在早期把它认出来。</strong>家长能做、也最可靠的一件事，就是<b>在孩子"像感冒"时，安静状态下数满 1 分钟呼吸</b>——它比体温更能提示肺炎：</p>
+
+        <figure class="decision-figure">
+          <svg viewBox="0 0 700 372" width="100%" role="img" aria-labelledby="dt-title dt-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="dt-title">肺炎早期识别决策路径</title>
+            <desc id="dt-desc">孩子像感冒时，先安静数一分钟呼吸；若呼吸增快费力则当天就医，若呼吸正常、精神好、发热不超过三天则居家护理并每日复看。</desc>
+            <defs>
+              <marker id="marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <g>
+              <rect x="260" y="16" width="180" height="44" rx="9" fill="#ffffff" stroke="#cbd5d4" stroke-width="0.8"/>
+              <text x="350" y="38" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1a2b2a">孩子"像感冒"</text>
+            </g>
+            <path d="M350 60 L350 88" fill="none" stroke="#7a8b8a" stroke-width="1.5" marker-end="url(#marr)"/>
+            <g>
+              <rect x="215" y="92" width="270" height="56" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1"/>
+              <text x="350" y="112" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#115e59">安静时数呼吸 1 分钟</text>
+              <text x="350" y="132" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#0f766e">最可靠的早期信号</text>
+            </g>
+            <path d="M350 148 L175 192" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#marr)"/>
+            <path d="M350 148 L525 192" fill="none" stroke="#0f766e" stroke-width="1.5" marker-end="url(#marr)"/>
+            <g>
+              <rect x="48" y="196" width="254" height="56" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+              <text x="175" y="216" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#7f1d1d">呼吸增快、费力</text>
+              <text x="175" y="236" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#b91c1c">下胸壁内凹 · 点头呼吸 · 呻吟</text>
+            </g>
+            <g>
+              <rect x="398" y="196" width="254" height="56" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1"/>
+              <text x="525" y="216" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#115e59">呼吸正常、精神好</text>
+              <text x="525" y="236" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#0f766e">发热不超过 3 天</text>
+            </g>
+            <path d="M175 252 L175 292" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#marr)"/>
+            <path d="M525 252 L525 292" fill="none" stroke="#0f766e" stroke-width="1.5" marker-end="url(#marr)"/>
+            <g>
+              <rect x="48" y="296" width="254" height="56" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+              <text x="175" y="316" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#7f1d1d">当天就医，别等</text>
+              <text x="175" y="336" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#b91c1c">肺炎靠呼吸识别，不靠拖</text>
+            </g>
+            <g>
+              <rect x="398" y="296" width="254" height="56" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1"/>
+              <text x="525" y="316" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#115e59">居家护理，每天复看</text>
+              <text x="525" y="336" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#0f766e">一有变化走左边那条路</text>
+            </g>
+          </svg>
+          <figcaption>不同年龄"呼吸增快"的判定数值，见分诊页的<a href={`${base}/triage/`}>呼吸频率对照表</a>。注意鼻塞本身就会鼻翼扇动，要先清鼻、安静时再看，判断用力主要看下胸壁内凹与点头、呻吟。<SourceCite ids="nasal-vs-dyspnea" /></figcaption>
+        </figure>
+
+        <div class="callout callout-red">
+          <strong>两个容易忽略的细节：</strong>① 肺炎早期肺部听诊可能听不到明显啰音，所以"医生听了说没事"不等于排除肺炎，症状变化时要复诊；② 家长数呼吸要在孩子<b>安静或睡着时数满 1 分钟</b>，发热会让呼吸变快，退热后再数一遍更准。
+        </div>
+
+        <SourcesList ids="common-cold-nature,cap-2019,gas-consensus,msd-manual,nmpa-fever-guide,cough-guide,who-ari,tcm-cold,flu-plan-2025,flu-antiviral-2025,fever-grade,nasal-vs-dyspnea" />
+
+      </article>
+
+      <aside class="sidebar">
+        <div class="toc-card">
+          <h3>本页内容</h3>
+          <nav>
+            <a href="#cold">感冒要吃药压下去？</a>
+            <a href="#throat">白点就是细菌？</a>
+            <a href="#phlegm">有痰要吃化痰药？</a>
+            <a href="#pneumonia">肺炎是拖出来的？</a>
+          </nav>
+        </div>
+        <div class="sidebar-disclaimer">
+          <strong>⚠️ 重要</strong>
+          <p>这一页讲的是常见误区，不能替代医生的当面诊断。孩子精神差、呼吸费力、高热不退，或你拿不准，请及时就医。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="disclaimer">
+        <strong>免责声明：</strong>本页依据公开的儿科指南、专家共识与诊疗手册整理，仅作健康科普，不能替代医生面诊和个体化治疗。是否用药、用哪种药、疗程多久，请遵从接诊医生的判断。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

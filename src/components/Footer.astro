@@ -1,0 +1,46 @@
+---
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href={`${base}/`}>
+          <span class="brand-mark" aria-hidden="true">✚</span>
+          <span>儿童健康家庭指南</span>
+        </a>
+        <p style="margin-top:16px">
+          把专业的儿童健康知识，讲成家长听得懂、用得上的话。帮你在家从容应对常见小病，也知道什么时候该立刻去医院。
+        </p>
+      </div>
+      <div>
+        <h3>疾病专题</h3>
+        <ul>
+          <li><a href={`${base}/diseases/viral-cold/`}>病毒性感冒</a></li>
+          <li><a href={`${base}/diseases/bacterial-cold/`}>细菌性感冒</a></li>
+          <li><a href={`${base}/diseases/pneumonia/`}>肺炎</a></li>
+          <li><a href={`${base}/diseases/bronchitis/`}>支气管炎</a></li>
+          <li><a href={`${base}/diseases/rhinitis/`}>鼻炎</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>实用工具</h3>
+        <ul>
+          <li><a href={`${base}/triage/`}>快速分诊</a></li>
+          <li><a href={`${base}/care/`}>家庭护理怎么做</a></li>
+          <li><a href={`${base}/medication/`}>用药安全</a></li>
+          <li><a href={`${base}/myths/`}>常见误区</a></li>
+          <li><a href={`${base}/doctor-guide/`}>就医指南</a></li>
+          <li><a href={`${base}/references/`}>参考依据与来源</a></li>
+          <li><a href={`${base}/about/`}>关于与免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} 儿童健康家庭指南 · 内容仅供科普参考</span>
+      <span>本网站内容不能替代专业医疗诊断与治疗，紧急情况请立即就医或拨打 120</span>
+    </div>
+  </div>
+</footer>

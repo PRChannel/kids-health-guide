@@ -1,0 +1,121 @@
+---
+interface Props {
+  title: string;
+  shortTitle: string;
+  href: string;
+  icon: string;
+  category: string;
+  summary: string;
+  tone?: 'teal' | 'blue' | 'amber' | 'rose' | 'violet';
+  duration?: string;
+}
+
+const {
+  title,
+  href,
+  icon,
+  category,
+  summary,
+  tone = 'teal',
+  duration = '',
+} = Astro.props;
+---
+
+<a class={`disease-card tone-${tone}`} href={href}>
+  <div class="card-top">
+    <span class="card-icon" aria-hidden="true">{icon}</span>
+    <span class="card-category">{category}</span>
+  </div>
+  <h3>{title}</h3>
+  <p class="card-summary">{summary}</p>
+  <div class="card-foot">
+    {duration && <span class="card-duration">{duration}</span>}
+    <span class="card-more">查看应对方法 →</span>
+  </div>
+</a>
+
+<style>
+  .disease-card {
+    --tone: var(--brand-600);
+    --tone-soft: var(--brand-50);
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid var(--ink-200);
+    border-radius: var(--radius);
+    padding: 24px;
+    color: var(--ink-800);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    min-height: 220px;
+  }
+
+  .disease-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--brand-200);
+    color: var(--ink-800);
+  }
+
+  .tone-teal { --tone: var(--brand-600); --tone-soft: var(--brand-50); }
+  .tone-blue { --tone: var(--blue-600); --tone-soft: var(--blue-50); }
+  .tone-amber { --tone: var(--amber-500); --tone-soft: var(--amber-50); }
+  .tone-rose { --tone: var(--red-500); --tone-soft: var(--red-50); }
+  .tone-violet { --tone: #8b5cf6; --tone-soft: #f5f0ff; }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .card-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--tone-soft);
+    font-size: 24px;
+  }
+
+  .card-category {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--tone);
+    background: var(--tone-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .disease-card h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink-900);
+    letter-spacing: -0.01em;
+  }
+
+  .card-summary {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--ink-600);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--ink-100);
+    padding-top: 14px;
+    font-size: 12.5px;
+  }
+
+  .card-duration { color: var(--ink-500); }
+  .card-more { color: var(--tone); font-weight: 700; }
+</style>

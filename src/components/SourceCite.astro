@@ -1,0 +1,18 @@
+---
+/**
+ * 正文依据角标：跟在结论后面，形如 〔1〕。
+ * 默认低调，鼠标悬停显示来源名，点击跳转来源总页对应条目。
+ * 多个来源用逗号分隔传入，如 ids="uri-consensus,who-ari"
+ */
+import { sourceMap, sourceNo, sourceLabel } from '../data/sources';
+
+interface Props {
+  ids: string;
+}
+const { ids } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const list = ids.split(',').map((s) => s.trim()).filter((id) => sourceMap[id]);
+---
+{list.length > 0 && <span class="cite-group">{list.map((id) => (
+  <a class="cite" href={`${base}/references/#${id}`} title={`依据：${sourceLabel(id)}`} aria-label={`依据：${sourceLabel(id)}`}>〔{sourceNo(id)}〕</a>
+))}</span>}

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="关于与免责声明 · 儿童健康家庭指南"
+  description="了解本站的定位、内容来源与免责声明。"
+  activeNav=""
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href={`${base}/`}>首页</a><span>/</span>关于</div>
+      <h1>关于本站</h1>
+      <p>把专业的儿童健康知识，讲成家长听得懂、用得上的话。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width:760px">
+      <h2>为什么做这个站？</h2>
+      <p>孩子生病时，家长最难受的往往不是"治病"本身，而是"不知道该怎么办"——半夜发烧，该不该去医院？嗓子红了是病毒还是细菌？家里有没有能用的药？</p>
+      <p>本站想解决的正是这个"信息差"：用结构化的方式，帮家长先排除危险情况，再理解可能的方向，知道在家能做什么、什么时候必须找医生。</p>
+
+      <h2>内容怎么组织？</h2>
+      <ul>
+        <li><strong>症状优先</strong>：不需要先知道病名，从孩子当前表现出发。</li>
+        <li><strong>统一结构</strong>：每个疾病都按"是什么 → 怎么识别 → 家庭护理 → 用药要点 → 何时就医"组织。</li>
+        <li><strong>边界清晰</strong>：明确标出哪些情况必须在去医院，不鼓励家长在家硬扛。</li>
+        <li><strong>可视化辅助</strong>：咽喉示意图、肺部听诊音对比，帮助理解抽象的医学描述。</li>
+      </ul>
+
+      <h2>内容来源与局限</h2>
+      <p>本站每条医学结论都标注依据，只采用可公开核对的临床指南、专家共识、国家官方文件与权威工具书，逐条列明机构、年份和出处，并按"证据等级"区分。<strong>正文中的 〔数字〕 角标</strong>点击即可查看对应来源。<a href={`${base}/references/`}>查看全部参考依据 →</a></p>
+      <p>找不到确切出处的说法，我们按常识性表述处理，不编造文献；不同指南口径存在差异时，会在来源页说明。咽喉配图为<strong>教育示意插画</strong>，真实情况因人而异，不能作为诊断依据；肺部听诊音素材如为占位状态，站点会显示"素材待补充"提示。</p>
+      <p>我们<strong>不是医疗机构</strong>，不提供诊断、处方或个体化治疗方案。医学知识会更新，个体差异客观存在，任何内容都不应被理解为专业医疗意见。</p>
+
+      <h2 id="disclaimer">免责声明</h2>
+      <div class="callout callout-red">
+        <strong>重要：</strong>使用本站内容即表示你理解——本站信息仅供健康科普和学习参考，<strong>不能替代执业医师的诊断和治疗</strong>。请勿仅依据本站内容做出医疗决定。孩子病情变化快，如有任何担忧、症状加重或出现紧急情况，请立即就医；紧急情况拨打 <strong>120</strong>。
+      </div>
+
+      <h2>持续完善</h2>
+      <p>这个站点还在持续建设：会补充更多病种、完善听诊音素材、优化分诊逻辑。如果你发现内容有误或有改进建议，欢迎通过项目仓库提出 issue。</p>
+    </div>
+  </section>
+</BaseLayout>

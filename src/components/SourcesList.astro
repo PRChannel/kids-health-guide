@@ -1,0 +1,48 @@
+---
+/**
+ * 页末依据区块：列出本页用到的来源，编号与正文角标一致。
+ * 默认折叠，家长可点开核对具体内容；每条带完整题录与链接。
+ */
+import { sourceMap, sourceNo } from '../data/sources';
+
+interface Props {
+  ids: string;
+  title?: string;
+}
+const { ids, title = '本页内容的参考依据' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const list = ids.split(',').map((s) => s.trim()).filter((id) => sourceMap[id])
+  .sort((a, b) => sourceNo(a) - sourceNo(b));
+---
+{list.length > 0 && (
+<details class="sources-list">
+  <summary>
+    <span class="sources-ico">📚</span>
+    <span>{title}<span class="sources-count">{list.length} 条</span></span>
+    <span class="sources-arrow"><span class="sources-arrow-label-open">展开核对</span><span class="sources-arrow-label-close">收起核对</span><span class="sources-arrow-icon">▾</span></span>
+  </summary>
+  <div class="sources-body">
+    <p class="sources-intro">正文中的 〔数字〕 角标对应下面的条目。本站只采用可公开核对的指南、官方文件与权威工具书，点击条目右侧链接可查看原文或出处。</p>
+    <ol>
+      {list.map((id) => {
+        const s = sourceMap[id];
+        return (
+        <li id={`ref-${id}`}>
+          <div class="sources-num">{sourceNo(id)}</div>
+          <div class="sources-text">
+            <div class="sources-name">{s.name}</div>
+            <div class="sources-meta">{s.org} · {s.year}{s.journal ? ` · ${s.journal}` : ''}</div>
+            <div class="sources-support"><strong>本页依据：</strong>{s.supports}</div>
+            {s.level && <div class="sources-level">{s.level}</div>}
+            <div class="sources-links">
+              <a href={`${base}/references/#${id}`}>查看完整条目</a>
+              {s.url && <a href={s.url} target="_blank" rel="noopener noreferrer">原文出处 ↗</a>}
+            </div>
+          </div>
+        </li>
+        );
+      })}
+    </ol>
+  </div>
+</details>
+)}

@@ -1,0 +1,676 @@
+---
+const base = import.meta.env.BASE_URL;
+
+// 儿童安静状态下呼吸频率参考（次/分钟），超过上限即为呼吸增快
+// 前 3 档为 WHO 儿童疾病综合管理（IMCI）官方筛查标准，是最公认的判定线
+// 5 岁以上 WHO 无统一增快阈值，改用 Fleming 2011 系统综述的参考范围（随年龄下降）：
+//   4–6 岁约 20–27、6–8 岁 18–24、8–12 岁 16–22、12–18 岁 13–21（10–90 百分位）。
+//   这里取"约 20–25"作醒目参考，属参考值而非确诊线，需结合呼吸费力表现判断。
+// 详见 /references/ 的 who-ari 与 fleming-2011 条目
+const breathRef = [
+  { age: '＜2 月龄', range: '≥ 60 次/分（WHO）' },
+  { age: '2–12 月龄', range: '≥ 50 次/分（WHO）' },
+  { age: '1–5 岁', range: '≥ 40 次/分（WHO）' },
+  { age: '5 岁以上', range: '约 ≥ 20–25 次/分（参考值，非确诊线）' },
+];
+---
+
+<div class="triage-wizard tw" id="triage-wizard" data-base={base}>
+  <div class="wizard-progress" aria-hidden="true">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <span class="progress-label" id="progress-label">第 1 步 / 共 7 步</span>
+  </div>
+
+  <div class="wizard-body" id="wizard-body" aria-live="polite"></div>
+
+  <div class="wizard-actions" id="wizard-actions">
+    <button type="button" class="btn btn-outline" id="btn-back" hidden>← 上一步</button>
+    <button type="button" class="btn btn-primary" id="btn-next">下一步 →</button>
+  </div>
+
+  <!-- 呼吸频率对照表：默认折叠，需要时展开 -->
+  <details class="breath-ref" id="breath-ref">
+    <summary>📏 怎么数呼吸？儿童呼吸频率对照表（点开查看）</summary>
+    <div class="breath-ref-body">
+      <p>让孩子<strong>安静或睡着时</strong>数满 <strong>1 分钟</strong>：看胸腹部一起一伏算 1 次。发热会让呼吸变快，最好<strong>退热后、安静时</strong>再数一次。</p>
+      <table>
+        <thead><tr><th>年龄</th><th>呼吸增快（异常）</th></tr></thead>
+        <tbody>
+          {breathRef.map((r) => <tr><td>{r.age}</td><td>{r.range}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="breath-ref-note">前 3 档依据 WHO 儿童疾病综合管理（IMCI）筛查标准，是最公认的判定线；WHO 对 5 岁以上没有统一的增快阈值，最后一行取儿童呼吸频率系统综述的参考范围，<strong>属参考值而非确诊线</strong>（该范围随年龄下降：4–6 岁约 20–27、6–8 岁 18–24、8–12 岁 16–22、12–18 岁 13–21 次/分）。呼吸次数只是参考之一，还要结合有没有呼吸费力、下胸壁凹陷，以及精神状态一起看；鼻塞的孩子先清鼻再数。拿不准就就医。<a class="cite" href={`${base}/references/#who-ari`} title="依据：WHO IMCI 呼吸频率标准">〔7〕</a><a class="cite" href={`${base}/references/#fleming-2011`} title="依据：Fleming 等 2011 系统综述">〔18〕</a><a class="cite" href={`${base}/references/#nasal-vs-dyspnea`} title="依据：WHO IMCI 胸壁凹陷识别 / 上海卫健委呼吸困难三字诀">〔33〕</a></p>
+    </div>
+  </details>
+
+  <!-- 鼻塞时的呼吸鉴别指引：仅当家长上报鼻塞且在呼吸步骤时显示 -->
+  <details class="nasal-ref" id="nasal-ref" hidden>
+    <summary>👃 孩子有鼻塞？先别急着判断"费力"，点开看怎么分清</summary>
+    <div class="nasal-ref-body">
+      <p><strong>鼻塞本身就会让鼻子"呼噜呼噜"、鼻翼跟着扇动</strong>，这不算真正的呼吸费力。按这个顺序看，才不会被误导：</p>
+      <ol>
+        <li><strong>先清鼻，再观察。</strong>用生理盐水/海盐水喷鼻或滴鼻，等一会儿用吸鼻器轻轻吸出（具体做法见「家庭护理」）。清完安静几分钟再听——鼻翼扇动和呼噜声明显减轻，多半是鼻子堵，不是肺里的问题。</li>
+        <li><strong>安静或睡着时数满 1 分钟。</strong>对照上方呼吸频率表。发烧会让呼吸变快，退热后安静时再数一次更准。</li>
+        <li><strong>看真正的"用力"信号，不是只看鼻子。</strong>让孩子平躺、掀开衣服，看<strong>吸气时胸腹部交界（最下面几根肋骨处）有没有明显向内凹</strong>——正常吸气时胸和肚子是一起向外鼓的。这个凹陷要"明显、一直都有"才算；只在哭闹、吃奶时出现的不算。<a class="cite" href={`${base}/references/#nasal-vs-dyspnea`} title="依据：WHO IMCI 胸壁凹陷识别 / 上海卫健委呼吸困难三字诀">〔33〕</a></li>
+      </ol>
+      <p class="nasal-ref-alert"><strong>出现下面任一项，别再纠结"是不是鼻塞"，直接就医：</strong>清鼻后仍持续内凹、点头呼吸、呼气时"嗯嗯"呻吟、口唇发青、精神差或拒奶。另外，呼吸从快变慢但精神反而变差，是疲劳加重的表现，不是好转。</p>
+    </div>
+  </details>
+</div>
+
+<style is:global>
+  .tw {
+    background: white;
+    border: 1px solid var(--ink-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .tw .wizard-progress {
+    padding: 24px 28px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .tw .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--ink-100);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .tw .progress-fill {
+    height: 100%;
+    width: 14%;
+    background: linear-gradient(90deg, var(--brand-400), var(--brand-600));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .tw .progress-label {
+    font-size: 12.5px;
+    color: var(--ink-500);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .tw .wizard-body {
+    padding: 28px 28px 8px;
+    min-height: 300px;
+  }
+
+  .tw .wizard-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 28px 26px;
+  }
+
+  .tw .wizard-actions .btn:only-child { margin-left: auto; }
+
+  .tw .step-title {
+    font-size: 24px;
+    color: var(--ink-900);
+    margin: 0 0 6px;
+    line-height: 1.4;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .tw .step-hint {
+    color: var(--ink-600);
+    font-size: 14px;
+    margin: 0 0 20px;
+    line-height: 1.7;
+  }
+
+  .tw .option-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .tw .option-list.two-col { grid-template-columns: 1fr 1fr; }
+
+  .tw .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    border: 1.5px solid var(--ink-200);
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    background: white;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    user-select: none;
+  }
+
+  .tw .option:hover { border-color: var(--brand-300); background: var(--brand-50); }
+
+  .tw .option.selected {
+    border-color: var(--brand-500);
+    background: var(--brand-50);
+    box-shadow: 0 0 0 3px rgba(47, 185, 104, 0.12);
+  }
+
+  .tw .option.danger-option { border-left: 4px solid var(--red-100); }
+  .tw .option.danger-option.selected {
+    border-color: var(--red-500);
+    border-left-color: var(--red-500);
+    background: var(--red-50);
+    box-shadow: 0 0 0 3px rgba(255, 90, 79, 0.12);
+  }
+
+  .tw .option input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--brand-600);
+    flex: 0 0 auto;
+    cursor: pointer;
+    margin-top: 3px;
+  }
+
+  .tw .option.danger-option input { accent-color: var(--red-500); }
+
+  .tw .option-text { flex: 1; min-width: 0; }
+  .tw .option-text strong { display: block; color: var(--ink-900); font-size: 15px; line-height: 1.5; }
+  .tw .option-text small {
+    display: block;
+    color: var(--ink-500);
+    font-size: 12.5px;
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+
+  .tw .option-emoji { font-size: 21px; flex: 0 0 auto; line-height: 1.3; }
+  .tw .tw-listen {
+    display: inline-block; margin-top: 8px; padding: 4px 10px;
+    font-size: 12px; font-weight: 600; color: var(--brand-700);
+    background: var(--brand-50); border: 1px solid var(--brand-100);
+    border-radius: 999px; cursor: pointer;
+  }
+  .tw .tw-listen:hover { background: var(--brand-100); }
+
+  .tw .throat-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .tw .throat-option {
+    border: 2px solid var(--ink-200);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    background: white;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .tw .throat-option:hover { border-color: var(--brand-300); }
+  .tw .throat-option:focus-within { border-color: var(--brand-500); box-shadow: 0 0 0 3px rgba(47, 185, 104, 0.2); }
+  .tw .throat-option.selected {
+    border-color: var(--brand-500);
+    box-shadow: 0 0 0 3px rgba(47, 185, 104, 0.12);
+  }
+  .tw .throat-option img {
+    width: 100%;
+    aspect-ratio: 5/4;
+    object-fit: cover;
+    display: block;
+  }
+  .tw .throat-option-caption {
+    padding: 9px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-800);
+    text-align: center;
+    border-top: 1px solid var(--ink-100);
+  }
+  .tw .throat-option.selected .throat-option-caption { color: var(--brand-700); }
+
+  .tw .breath-ref {
+    border-top: 1px solid var(--ink-200);
+    background: var(--brand-50);
+  }
+  .tw .breath-ref summary {
+    cursor: pointer;
+    padding: 14px 28px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--brand-800);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tw .breath-ref summary::-webkit-details-marker { display: none; }
+  .tw .breath-ref[open] summary { border-bottom: 1px solid var(--brand-100); }
+  .tw .breath-ref-body { padding: 16px 28px 22px; font-size: 13.5px; color: var(--ink-700); line-height: 1.75; }
+  .tw .breath-ref-body p { margin: 0 0 12px; }
+  .tw .breath-ref-body table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; background: white; border-radius: 12px; overflow: hidden; }
+  .tw .breath-ref-body th,
+  .tw .breath-ref-body td { border: 1px solid var(--ink-200); padding: 8px 12px; text-align: left; font-size: 13px; }
+  .tw .breath-ref-body th { background: var(--ink-50); color: var(--ink-900); font-weight: 700; }
+  .tw .breath-ref-body td:last-child { color: var(--red-700); font-weight: 700; }
+  .tw .breath-ref-body .breath-ref-note { font-size: 12.5px; color: var(--ink-500); margin: 0; }
+
+  /* 鼻塞时的呼吸鉴别指引 */
+  .tw .nasal-ref { border-top: 1px solid var(--ink-100); background: var(--brand-50); }
+  .tw .nasal-ref summary {
+    cursor: pointer;
+    padding: 14px 28px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--brand-800);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tw .nasal-ref summary::-webkit-details-marker { display: none; }
+  .tw .nasal-ref[open] summary { border-bottom: 1px solid var(--brand-100); }
+  .tw .nasal-ref-body { padding: 16px 28px 22px; font-size: 13.5px; color: var(--ink-700); line-height: 1.75; }
+  .tw .nasal-ref-body p { margin: 0 0 12px; }
+  .tw .nasal-ref-body ol { margin: 0 0 14px; padding-left: 20px; }
+  .tw .nasal-ref-body li { margin-bottom: 8px; }
+  .tw .nasal-ref-body strong { color: var(--brand-800); }
+  .tw .nasal-ref-alert {
+    background: white;
+    border: 1px solid var(--red-100);
+    border-left: 4px solid var(--red-500);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: var(--ink-700);
+  }
+  .tw .nasal-ref-alert strong { color: var(--red-700); }
+
+  .tw .result-head { text-align: center; padding: 8px 0 20px; }
+  .tw .result-icon { font-size: 48px; line-height: 1; margin-bottom: 10px; }
+  .tw .result-head h2 { font-size: 26px; margin: 0 0 8px; color: var(--ink-900); font-weight: 800; }
+  .tw .result-head p { margin: 0; color: var(--ink-600); font-size: 14.5px; }
+
+  .tw .result-card { border-radius: 18px; padding: 20px 22px; margin-bottom: 14px; border: 1.5px solid; }
+  .tw .result-emergency { background: var(--red-50); border-color: var(--red-100); }
+  .tw .result-emergency h3 { color: var(--red-700); margin: 0 0 10px; font-size: 18px; }
+  .tw .result-emergency p { color: var(--red-900); margin: 0 0 8px; font-size: 14.5px; line-height: 1.7; }
+  .tw .result-advice { background: var(--amber-50); border-color: var(--amber-100); }
+  .tw .result-advice h3 { color: var(--amber-700); margin: 0 0 10px; font-size: 18px; }
+  .tw .result-advice p { color: var(--ink-700); margin: 0 0 8px; font-size: 14.5px; line-height: 1.7; }
+
+  .tw .result-primary { background: linear-gradient(135deg, var(--brand-50), white); border-color: var(--brand-100); }
+  .tw .result-primary .result-tag {
+    display: inline-block; font-size: 11.5px; font-weight: 800; color: white;
+    background: var(--brand-600); padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .tw .result-primary h3 { margin: 0 0 6px; font-size: 21px; color: var(--ink-900); }
+  .tw .result-primary .result-desc { margin: 0 0 16px; color: var(--ink-600); font-size: 14px; line-height: 1.7; }
+
+  .tw .result-section-title {
+    font-size: 12px; font-weight: 800; color: var(--brand-700);
+    letter-spacing: 0.03em; margin: 14px 0 8px;
+  }
+  .tw .result-list { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.8; color: var(--ink-700); }
+  .tw .result-list li { margin-bottom: 4px; }
+  .tw .result-evidence {
+    background: var(--brand-50); border-radius: 12px; padding: 12px 16px 12px 34px;
+    color: var(--brand-900); font-size: 13.5px; margin-bottom: 4px;
+  }
+  .tw .result-detail-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 16px; font-weight: 700; color: var(--brand-700);
+  }
+
+  .tw .result-alternatives { background: var(--ink-50); border-color: var(--ink-200); }
+  .tw .result-alternatives h3 { margin: 0 0 10px; font-size: 15px; color: var(--ink-800); }
+  .tw .alt-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 0; border-top: 1px solid var(--ink-200); font-size: 13.5px;
+  }
+  .tw .alt-row:first-of-type { border-top: 0; }
+  .tw .alt-row a { font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+
+  .tw .result-disclaimer {
+    margin-top: 16px; font-size: 12.5px; color: #7a5208;
+    background: var(--amber-50); border: 1px solid var(--amber-100);
+    border-radius: 14px; padding: 12px 16px; line-height: 1.7;
+  }
+  .tw .copy-block {
+    margin-top: 18px; padding: 16px 18px;
+    background: var(--brand-50); border: 1px solid var(--brand-100); border-radius: 16px;
+  }
+  .tw .copy-btn {
+    display: block; width: 100%; padding: 12px 18px;
+    background: var(--brand-600); color: white; border: 0; border-radius: 12px;
+    font-size: 14.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(47, 185, 104, .2);
+  }
+  .tw .copy-btn:hover { background: var(--brand-700); }
+  .tw .copy-btn.copied { background: #1f9e57; }
+  .tw .copy-tip { margin: 9px 2px 0; font-size: 12.5px; color: var(--brand-900); line-height: 1.6; }
+  .tw .copy-preview { margin-top: 10px; }
+  .tw .copy-preview summary {
+    cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--brand-700);
+    list-style: none; padding: 6px 2px;
+  }
+  .tw .copy-preview summary::-webkit-details-marker { display: none; }
+  .tw .copy-preview summary::before { content: '▸ '; }
+  .tw .copy-preview[open] summary::before { content: '▾ '; }
+  .tw .copy-preview pre {
+    white-space: pre-wrap; word-break: break-word; margin: 8px 0 0;
+    max-height: 260px; overflow: auto; padding: 12px 14px;
+    background: white; border: 1px solid var(--ink-200); border-radius: 10px;
+    font-size: 12px; line-height: 1.65; color: var(--ink-700); font-family: inherit;
+  }
+  .tw .restart-btn {
+    display: block; margin: 20px auto 0; background: white;
+    border: 1.5px solid var(--ink-200); border-radius: 999px;
+    padding: 9px 20px; color: var(--ink-600); font-weight: 700;
+    font-size: 13.5px; cursor: pointer;
+  }
+  .tw .restart-btn:hover { border-color: var(--brand-300); color: var(--brand-700); }
+
+  @media (max-width: 600px) {
+    .tw .wizard-progress { padding: 18px 18px 0; }
+    .tw .wizard-body { padding: 20px 18px 6px; min-height: 300px; }
+    .tw .wizard-actions { padding: 12px 18px 20px; }
+    .tw .option-list.two-col { grid-template-columns: 1fr; }
+    .tw .step-title { font-size: 20px; }
+    .tw .breath-ref summary { padding: 12px 18px; font-size: 12.5px; }
+    .tw .breath-ref-body { padding: 14px 18px 18px; }
+  }
+</style>
+
+<script>
+  import { buildSteps, evaluate, formatAnswersForCopy, type TriageState } from '../scripts/triage';
+
+  const root = document.getElementById('triage-wizard') as HTMLElement;
+  if (root) {
+    const base = root.dataset.base || '/';
+    const body = document.getElementById('wizard-body') as HTMLElement;
+    const actions = document.getElementById('wizard-actions') as HTMLElement;
+    const btnBack = document.getElementById('btn-back') as HTMLButtonElement;
+    const btnNext = document.getElementById('btn-next') as HTMLButtonElement;
+    const progressFill = document.getElementById('progress-fill') as HTMLElement;
+    const progressLabel = document.getElementById('progress-label') as HTMLElement;
+    const breathRef = document.getElementById('breath-ref') as HTMLDetailsElement;
+    const nasalRef = document.getElementById('nasal-ref') as HTMLDetailsElement;
+
+    // 家长是否报过鼻部症状：有鼻塞/流涕时，呼吸判断要提示"先清鼻再看"
+    function hasNasalComplaint(): boolean {
+      return ['s1', 's11', 's12', 's10'].some((v) => state.symptoms.includes(v));
+    }
+
+    let step = 0;
+    const state: TriageState = {
+      age: '', duration: '', fever: '', symptoms: [], coughTiming: [], coughSputum: '',
+      throat: '', lungSound: '', breathing: '', danger: [], spirit: '',
+    };
+
+    // 步骤按需生成：选了咳嗽才会多出两道追问，总步数随之变化
+    let steps = buildSteps(state);
+    let TOTAL = steps.length;
+
+    // 步骤切换后把向导滚回视口，避免内容变矮后视图停在下方疾病区
+    function scrollWizardIntoView() {
+      const top = root.getBoundingClientRect().top + window.scrollY - 92;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    function render(scroll = false) {
+      // 每次重算题序：咳嗽被勾选才插入分型追问
+      steps = buildSteps(state);
+      TOTAL = steps.length;
+      if (step >= TOTAL) {
+        renderResult();
+        if (scroll) scrollWizardIntoView();
+        return;
+      }
+      const s = steps[step];
+      // 呼吸对照表在危险信号、症状、呼吸情况三步显示，其余步骤收起
+      if (breathRef) {
+        breathRef.hidden = !(s.key === 'danger' || s.key === 'symptoms' || s.key === 'breathing');
+      }
+      // 鼻塞鉴别指引：只在呼吸步骤、且家长报过鼻部症状时出现，并自动展开
+      if (nasalRef) {
+        const showNasal = s.key === 'breathing' && hasNasalComplaint();
+        nasalRef.hidden = !showNasal;
+        if (showNasal) nasalRef.open = true;
+      }
+      progressFill.style.width = `${((step + 1) / TOTAL) * 100}%`;
+      progressLabel.textContent = `第 ${step + 1} 步 / 共 ${TOTAL} 步`;
+      btnBack.hidden = step === 0;
+      btnNext.textContent = step === TOTAL - 1 ? '查看判断结果 →' : '下一步 →';
+
+      let html = `<h2 class="step-title">${s.title}</h2><p class="step-hint">${s.hint}</p>`;
+
+      if (s.type === 'single') {
+        html += `<div class="option-list${s.twoCol ? ' two-col' : ''}">`;
+        s.options.forEach((o: any) => {
+          const checked = (state as any)[s.key] === o.value;
+          const listen = o.audio ? `<button type="button" class="tw-listen" data-audio="${base}/audio/${o.audio}.mp3" title="试听这类呼吸音">▶ 试听</button>` : '';
+          html += `<label class="option${o.danger ? ' danger-option' : ''}${checked ? ' selected' : ''}">
+            <input type="radio" name="q" value="${o.value}" ${checked ? 'checked' : ''} />
+            <span class="option-emoji" aria-hidden="true">${o.emoji || ''}</span>
+            <span class="option-text"><strong>${o.label}</strong>${o.desc ? `<small>${o.desc}</small>` : ''}${listen}</span>
+          </label>`;
+        });
+        html += `</div>`;
+      } else if (s.type === 'multi') {
+        html += `<div class="option-list">`;
+        s.options.forEach((o: any) => {
+          const checked = (state as any)[s.key].includes(o.value);
+          html += `<label class="option${o.danger ? ' danger-option' : ''}${checked ? ' selected' : ''}">
+            <input type="checkbox" name="q" value="${o.value}" ${checked ? 'checked' : ''} />
+            <span class="option-emoji" aria-hidden="true">${o.emoji || ''}</span>
+            <span class="option-text"><strong>${o.label}</strong>${o.desc ? `<small>${o.desc}</small>` : ''}</span>
+          </label>`;
+        });
+        html += `</div>`;
+        if (s.key === 'symptoms') {
+          html += `<p class="step-hint" style="margin:16px 0 0;font-size:12.5px">可多选。没有明显症状也可以直接点"下一步"。</p>`;
+        }
+      } else if (s.type === 'throat') {
+        html += `<div class="throat-options">`;
+        s.options.forEach((o: any) => {
+          const checked = state.throat === o.value;
+          html += `<label class="throat-option${checked ? ' selected' : ''}">
+            <img src="${base}/images/throat/${o.img}.png" alt="${o.label}示意图" />
+            <div class="throat-option-caption">${o.label}</div>
+            <input type="radio" name="q" value="${o.value}" ${checked ? 'checked' : ''} class="visually-hidden throat-radio" />
+          </label>`;
+        });
+        html += `</div><p class="step-hint" style="margin:16px 0 0;font-size:12.5px">对照示意图选择最接近的一种；看不清或没看就选"没看清"。<strong>图片仅为示意，不能单独确诊。</strong></p>`;
+      }
+
+      body.innerHTML = html;
+      bindInputs(s);
+      if (scroll) scrollWizardIntoView();
+    }
+
+    function bindInputs(s: any) {
+      body.querySelectorAll<HTMLInputElement>('input[name="q"]').forEach((input) => {
+        input.addEventListener('change', () => {
+          if (s.type === 'multi') {
+            const arr = (state as any)[s.key] as string[];
+            if (input.checked) {
+              if (!arr.includes(input.value)) arr.push(input.value);
+            } else {
+              const i = arr.indexOf(input.value);
+              if (i > -1) arr.splice(i, 1);
+            }
+            // 危险信号里选了「以上都没有」就清掉其它项；反之亦然
+            if (s.key === 'danger') {
+              if (input.value === 'none' && input.checked) {
+                state.danger = ['none'];
+                body.querySelectorAll<HTMLInputElement>('input[name="q"]').forEach((el) => {
+                  if (el.value !== 'none') {
+                    el.checked = false;
+                    el.closest('.option')?.classList.remove('selected');
+                  }
+                });
+              } else if (input.value !== 'none' && input.checked) {
+                const noneEl = body.querySelector<HTMLInputElement>('input[value="none"]');
+                if (noneEl) {
+                  noneEl.checked = false;
+                  noneEl.closest('.option')?.classList.remove('selected');
+                }
+                state.danger = state.danger.filter((d) => d !== 'none');
+              }
+            }
+            // 多选只切换当前项的高亮，保留其它已选项的选中状态
+            input.closest('.option')?.classList.toggle('selected', input.checked);
+          } else {
+            (state as any)[s.key] = input.value;
+            body.querySelectorAll('.option').forEach((el) => el.classList.remove('selected'));
+            body.querySelectorAll('.throat-option').forEach((el) => el.classList.remove('selected'));
+            input.closest('.option, .throat-option')?.classList.add('selected');
+          }
+        });
+      });
+    }
+
+    function renderResult() {
+      if (breathRef) breathRef.hidden = true;
+      if (nasalRef) nasalRef.hidden = true;
+      progressFill.style.width = '100%';
+      progressLabel.textContent = '判断完成';
+      actions.style.display = 'none';
+      const r = evaluate(state, base);
+
+      let html = `<div class="result-head">
+        <div class="result-icon">${r.icon}</div>
+        <h2>${r.headline}</h2>
+        <p>${r.subhead}</p>
+      </div>`;
+
+      if (r.emergency) {
+        html += `<div class="result-card result-emergency">
+          <h3>🚨 ${r.emergency.title}</h3>
+          ${r.emergency.points.map((p: string) => `<p>${p}</p>`).join('')}
+        </div>`;
+      }
+
+      if (r.advice) {
+        html += `<div class="result-card result-advice">
+          <h3>💡 ${r.advice.title}</h3>
+          ${r.advice.points.map((p: string) => `<p>${p}</p>`).join('')}
+        </div>`;
+      }
+
+      if (r.primary) {
+        html += `<div class="result-card result-primary">
+          <span class="result-tag">最可能的方向</span>
+          <h3>${r.primary.name}</h3>
+          <p class="result-desc">${r.primary.desc}</p>
+          ${r.evidence && r.evidence.length ? `<div class="result-section-title">根据你填写的这些线索</div><ul class="result-list result-evidence">${r.evidence.map((x: string) => `<li>${x}</li>`).join('')}</ul>` : ''}
+          <div class="result-section-title">现在可以在家做什么</div>
+          <ul class="result-list">${r.primary.homeCare.map((x: string) => `<li>${x}</li>`).join('')}</ul>
+          <div class="result-section-title">出现这些情况，别再等</div>
+          <ul class="result-list">${r.primary.seekCare.map((x: string) => `<li>${x}</li>`).join('')}</ul>
+          <a class="result-detail-link" href="${base}/diseases/${r.primary.slug}/${r.primary.hash ? '#' + r.primary.hash : ''}">阅读「${r.primary.name}」完整指南 →</a>
+        </div>`;
+      }
+
+      if (r.alternatives && r.alternatives.length) {
+        html += `<div class="result-card result-alternatives">
+          <h3>也需要考虑的可能（按你描述的症状）</h3>
+          ${r.alternatives.map((a: any) => `<div class="alt-row"><span>${a.name} — ${a.why}</span><a href="${base}/diseases/${a.slug}/">了解 →</a></div>`).join('')}
+        </div>`;
+      }
+
+      html += `<div class="result-disclaimer">
+        ⚠️ 这不是诊断。此结果只基于你填写的有限信息，用来帮你决定"在家观察还是去医院"。儿童病情变化快，拿不准、不放心，或症状加重时，请直接就医。
+      </div>
+      <div class="copy-block">
+        <button class="copy-btn" id="copy-btn" type="button">📋 一键复制全部作答</button>
+        <p class="copy-tip">把你的全部选择和这份判断整理成一段文字，方便拿去问其他 AI 或给医生核对。</p>
+        <details class="copy-preview"><summary>先看看会复制什么</summary><pre id="copy-preview-text"></pre></details>
+      </div>
+      <button class="restart-btn" id="restart-btn">↻ 重新判断一次</button>`;
+
+      body.innerHTML = html;
+
+      // 生成作答文本，填入预览并绑定复制
+      const copyText = formatAnswersForCopy(state, r);
+      const preview = document.getElementById('copy-preview-text');
+      if (preview) preview.textContent = copyText;
+      document.getElementById('copy-btn')?.addEventListener('click', async (e) => {
+        const btn = e.currentTarget as HTMLButtonElement;
+        const done = () => {
+          const old = btn.textContent;
+          btn.textContent = '✅ 已复制，可直接粘贴';
+          btn.classList.add('copied');
+          window.setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 2200);
+        };
+        try {
+          await navigator.clipboard.writeText(copyText);
+          done();
+        } catch {
+          // 非安全上下文或权限受限时，退回选中文本让用户手动复制
+          const ta = document.createElement('textarea');
+          ta.value = copyText;
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done();
+          else {
+            const details = document.querySelector('.copy-preview') as HTMLDetailsElement | null;
+            if (details) details.open = true;
+            window.alert('自动复制未成功，已为你展开全文，请长按或选中文字手动复制。');
+          }
+        }
+      });
+
+      document.getElementById('restart-btn')?.addEventListener('click', () => {
+        step = 0;
+        Object.assign(state, { age: '', duration: '', fever: '', symptoms: [], coughTiming: [], coughSputum: '', throat: '', lungSound: '', breathing: '', danger: [], spirit: '' });
+        actions.style.display = 'flex';
+        render(true);
+      });
+    }
+
+    btnNext.addEventListener('click', () => {
+      steps = buildSteps(state);
+      TOTAL = steps.length;
+      const s = steps[step];
+      if ((s.type === 'single' || s.type === 'throat') && !(state as any)[s.key]) {
+        alert(s.type === 'throat' ? '请选择最接近的一张；看不清就选"正常 / 看不清"' : '请先选择一项');
+        return;
+      }
+      // 危险信号命中时立即出结果，不让家长继续填完问卷
+      if (s.key === 'danger' && state.danger.some((d) => d !== 'none')) {
+        step = TOTAL;
+        render(true);
+        return;
+      }
+      step++;
+      render(true);
+    });
+
+    btnBack.addEventListener('click', () => {
+      if (step > 0) { step--; render(true); }
+    });
+
+    // 听诊试听：文件到位即播放；尚未提供素材时给出温和提示
+    let twAudio: HTMLAudioElement | null = null;
+    body.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('.tw-listen') as HTMLButtonElement | null;
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const src = btn.dataset.audio || '';
+      if (twAudio) { twAudio.pause(); twAudio = null; }
+      twAudio = new Audio(src);
+      twAudio.onerror = () => { window.alert('这段听诊音素材还在准备中，敬请期待。您仍可根据文字描述选择。'); };
+      twAudio.play().catch(() => { window.alert('这段听诊音素材还在准备中，敬请期待。您仍可根据文字描述选择。'); });
+    });
+
+    render();
+  }
+</script>

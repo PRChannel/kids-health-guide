@@ -1,0 +1,422 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TriageWizard from '../components/TriageWizard.astro';
+import DiseaseCard from '../components/DiseaseCard.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL;
+const allDiseases = (await getCollection('diseases')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout activeNav="home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">给家长的儿童健康应对指南</span>
+        <h1>孩子不舒服，<br /><span class="hero-hl">先别慌，</span>一步步来。</h1>
+        <p class="hero-lead">
+          不用先猜病名。回答几个关于症状的问题，帮你判断该在家观察，还是尽快去医院——以及在家时能做什么。
+        </p>
+        <div class="hero-actions">
+          <a href="#triage" class="btn btn-primary">开始症状自查 →</a>
+          <a href={`${base}/diseases/`} class="btn btn-outline">浏览疾病百科</a>
+        </div>
+        <div class="hero-trust">
+          <span class="trust-chip"><i class="dot mint"></i>先排危险信号</span>
+          <span class="trust-chip"><i class="dot peach"></i>结论透明不吓人</span>
+          <span class="trust-chip"><i class="dot sky"></i>始终提示就医边界</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 420 330" role="img" aria-label="儿童健康示意插画">
+          <defs>
+            <linearGradient id="heroBlob" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e8fbef" />
+              <stop offset="100%" stop-color="#eaf4ff" />
+            </linearGradient>
+            <linearGradient id="heroCard" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#fbfdfc" />
+            </linearGradient>
+          </defs>
+          <rect x="14" y="18" width="392" height="294" rx="46" fill="url(#heroBlob)" />
+          <circle cx="344" cy="72" r="42" fill="#fff1d6" />
+          <circle cx="74" cy="268" r="50" fill="#ddebff" />
+          <rect x="66" y="52" width="288" height="218" rx="30" fill="url(#heroCard)" stroke="#e5e5ea" stroke-width="1.5" />
+          <circle cx="210" cy="138" r="53" fill="#d8f3e4" />
+          <circle cx="192" cy="130" r="6" fill="#1d1d1f" />
+          <circle cx="228" cy="130" r="6" fill="#1d1d1f" />
+          <path d="M190 154 Q210 174 230 154" fill="none" stroke="#187b45" stroke-width="5" stroke-linecap="round" />
+          <path d="M168 160 C158 202 196 212 210 188 C224 212 262 202 252 160" fill="none" stroke="#6e6e73" stroke-width="6" stroke-linecap="round" />
+          <circle cx="210" cy="192" r="10" fill="#0071e3" />
+          <rect x="280" y="70" width="46" height="46" rx="15" fill="#2fb968" />
+          <path d="M303 82v22M292 93h22" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+          <path d="M100 88 C90 75 71 82 73 97 C75 112 100 124 100 124 C100 124 125 112 127 97 C129 82 110 75 100 88Z" fill="#ff6b6b" />
+          <rect x="88" y="206" width="18" height="50" rx="9" fill="#ffffff" stroke="#ff9500" stroke-width="3" />
+          <circle cx="97" cy="246" r="6" fill="#ff9500" />
+          <path d="M300 232 l7 14 15 2 -11 11 3 15 -14 -7 -14 7 3 -15 -11 -11 15 -2z" fill="#ffcc00" opacity="0.9" />
+        </svg>
+        <div class="symptom-row">
+          <span>发热</span><span>咳嗽</span><span>咽痛</span><span>鼻塞</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分诊工具 -->
+  <section class="section" id="triage">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">① 从症状出发</span>
+        <h2>孩子现在怎么了？</h2>
+        <p>花 1 分钟回答几个问题。我们会<strong>先排除紧急情况</strong>，再根据症状给出可能的方向和应对建议。</p>
+      </div>
+      <TriageWizard />
+      <a class="flu-alert" href={`${base}/diseases/flu/`}>
+        <span class="flu-alert-icon">⏱</span>
+        <span><strong>起病急、突然高热、全身酸痛？别只当普通感冒。</strong>流感抗病毒治疗有 48 小时黄金窗口，越早评估越好，点这里看怎么区分和处理 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 疾病卡片 -->
+  <section class="section-sm disease-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">② 深入了解</span>
+        <h2>常见疾病，一页讲清楚</h2>
+        <p>每篇都按同一结构组织：是什么 → 怎么识别 → 家庭护理 → 用药要点 → 什么时候必须就医。</p>
+      </div>
+      <div class="disease-grid">
+        {allDiseases.map((d) => (
+          <DiseaseCard
+            title={d.data.title}
+            shortTitle={d.data.shortTitle}
+            href={`${base}/diseases/${d.id}/`}
+            icon={d.data.icon}
+            category={d.data.category}
+            summary={d.data.summary}
+            tone={d.data.tone}
+            duration={d.data.duration}
+          />
+        ))}
+      </div>
+      <div class="section-cta">
+        <a href={`${base}/diseases/`} class="btn btn-outline">查看完整疾病百科 →</a>
+        <a href={`${base}/myths/`} class="btn btn-ghost">这些说法该改改了 · 常见误区 →</a>
+        <a href={`${base}/references/`} class="btn btn-ghost">每条建议的依据与来源 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特色模块入口 -->
+  <section class="section feature-section">
+    <div class="container">
+      <div class="feature-grid">
+        <a class="feature-card" href={`${base}/care/`}>
+          <div class="feature-icon icon-mint">🧴</div>
+          <div>
+            <h3>家庭护理怎么做</h3>
+            <p>鼻腔清洁怎么洗到出水、拍背排痰的手型方向、退热先看孩子还是先看数字——一步步照着做。</p>
+            <span class="feature-link">看操作指南 →</span>
+          </div>
+        </a>
+        <a class="feature-card" href={`${base}/diseases/viral-cold/#throat`}>
+          <div class="feature-icon icon-peach">👁️</div>
+          <div>
+            <h3>咽喉对照图</h3>
+            <p>正常、病毒性发炎、扁桃体化脓、疱疹——用图看懂孩子的嗓子，对应可能的问题。</p>
+            <span class="feature-link">看图对照 →</span>
+          </div>
+        </a>
+        <a class="feature-card" href={`${base}/diseases/pneumonia/#lung-sounds`}>
+          <div class="feature-icon icon-sky">🫁</div>
+          <div>
+            <h3>肺部听诊音</h3>
+            <p>正常呼吸音、湿啰音、哮鸣音、痰鸣音——边听边学，理解医生说的"肺里有声音"是什么意思。</p>
+            <span class="feature-link">听声音 →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 免责声明 -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="disclaimer">
+        <strong>重要提示：</strong>本站内容仅用于健康科普和家庭照护参考，<strong>不能替代医生的诊断和治疗</strong>。儿童病情变化快，任何判断结果都只是"方向建议"。如果孩子精神差、呼吸费力、高热不退，或你拿不准、不放心，请<strong>立即就医</strong>；紧急情况拨打 <strong>120</strong>。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(130, 217, 169, 0.22), transparent 32%),
+      radial-gradient(circle at 88% 12%, rgba(255, 214, 153, 0.25), transparent 30%),
+      linear-gradient(180deg, #ffffff 0%, var(--ink-50) 100%);
+    padding-block: 76px 68px;
+    border-bottom: 1px solid var(--ink-200);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    border: 1px solid var(--brand-100);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 5.2vw, 56px);
+    line-height: 1.14;
+    color: var(--ink-900);
+    margin: 0 0 20px;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+
+  .hero-hl { color: var(--brand-600); }
+
+  .hero-lead {
+    font-size: 18px;
+    color: var(--ink-600);
+    line-height: 1.75;
+    max-width: 54ch;
+    margin: 0 0 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .trust-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--ink-200);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    color: var(--ink-600);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.mint { background: #2fb968; }
+  .dot.peach { background: #ff9500; }
+  .dot.sky { background: #0071e3; }
+
+  .hero-visual { position: relative; }
+  .hero-visual svg { width: 100%; max-width: 460px; margin-inline: auto; }
+
+  .symptom-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: -6px;
+  }
+
+  .symptom-row span {
+    background: white;
+    border: 1px solid var(--ink-200);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--ink-600);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .flu-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 22px;
+    padding: 18px 22px;
+    background: #fff6f2;
+    border: 1px solid #ffd9c7;
+    border-radius: 20px;
+    color: #7a3b20;
+    font-size: 14px;
+    line-height: 1.65;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .flu-alert:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    color: #7a3b20;
+  }
+
+  .flu-alert-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: #ffe3d2;
+    font-size: 20px;
+  }
+
+  .flu-alert strong { color: #b8401a; }
+
+  @media (max-width: 600px) {
+    .flu-alert { padding: 16px; gap: 12px; }
+  }
+
+  .section-head { max-width: 62ch; margin-bottom: 32px; }
+
+  .section-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-700);
+    background: var(--brand-50);
+    border: 1px solid var(--brand-100);
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    color: var(--ink-900);
+    margin: 0 0 10px;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+  }
+
+  .section-head p {
+    color: var(--ink-600);
+    font-size: 15.5px;
+    margin: 0;
+    line-height: 1.75;
+  }
+
+  .disease-section {
+    background: white;
+    border-block: 1px solid var(--ink-200);
+  }
+
+  .disease-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .section-cta {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-600);
+    background: transparent;
+    border-radius: 999px;
+  }
+
+  .btn-ghost:hover { color: var(--brand-700); background: var(--brand-50); }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .feature-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: white;
+    border: 1px solid var(--ink-200);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+    color: var(--ink-800);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--brand-200);
+    box-shadow: var(--shadow);
+    color: var(--ink-800);
+  }
+
+  .feature-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 52px;
+    height: 52px;
+    border-radius: 16px;
+    font-size: 25px;
+  }
+
+  .icon-mint { background: var(--brand-50); }
+  .icon-peach { background: #fff1e5; }
+  .icon-sky { background: var(--blue-50); }
+
+  .feature-card h3 {
+    margin: 2px 0 6px;
+    font-size: 17px;
+    color: var(--ink-900);
+  }
+
+  .feature-card p {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    color: var(--ink-600);
+    line-height: 1.7;
+  }
+
+  .feature-link {
+    color: var(--brand-700);
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-visual svg { max-width: 380px; }
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+</style>

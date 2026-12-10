@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SourceCite from '../components/SourceCite.astro';
+import SourcesList from '../components/SourcesList.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="就医指南 · 儿童健康家庭指南"
+  description="什么时候必须去医院、去之前准备什么、怎么和医生高效沟通。紧急情况立即拨打 120。"
+  activeNav="doctor-guide"
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href={`${base}/`}>首页</a><span>/</span>就医指南</div>
+      <h1>什么时候该去医院？</h1>
+      <p>拿不准的时候，宁可跑一趟。儿童病情变化快，"再观察一天"有时不是稳妥，而是耽误。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="emergency-banner">
+        <div class="emergency-icon">🚨</div>
+        <div>
+          <h2>出现这些情况，立即急诊 / 拨打 120</h2>
+          <p>呼吸困难或费力、口唇发青、意识改变（嗜睡难叫醒/抽搐）、严重过敏、大出血、高热惊厥持续不缓解、误服药物或异物、严重脱水。不要犹豫。<SourceCite ids="who-ari,imci-dehydration" /></p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <div class="guide-num">01</div>
+          <h3>这些情况，尽快就医（当天）</h3>
+          <ul>
+            <li>3 个月以下婴儿发热</li>
+            <li>腋温反复到 39.1℃ 以上（高热）持续超过 3 天，或腋温超过 40.5℃（超高热）<SourceCite ids="fever-grade" /></li>
+            <li>呼吸增快、吸气时下胸壁明显内凹、点头呼吸或呼气呻吟（鼻塞本身会鼻翼扇动，先清鼻、安静时再看）<SourceCite ids="who-ari,nasal-vs-dyspnea" /></li>
+            <li>怀疑肺炎、扁桃体明显化脓伴高热</li>
+            <li>持续呕吐、尿少、明显脱水<SourceCite ids="imci-dehydration" /></li>
+            <li>精神越来越差、拒食拒水</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-num">02</div>
+          <h3>这些情况，可以预约门诊</h3>
+          <ul>
+            <li>症状轻微、精神好、能吃能玩</li>
+            <li>鼻塞流涕、轻微咳嗽，没有呼吸困难</li>
+            <li>低热 1–2 天，退热后精神恢复</li>
+            <li>鼻炎症状反复超过 2–4 周</li>
+            <li>慢性咳嗽需要评估</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-num">03</div>
+          <h3>去医院前，准备这些</h3>
+          <ul>
+            <li><strong>记录</strong>：体温曲线、症状开始时间、呼吸次数、尿量</li>
+            <li><strong>用药清单</strong>：药名、剂量、用药时间（拍照也行）</li>
+            <li><strong>医保卡 / 身份证</strong>、既往病历和检查报告</li>
+            <li>孩子舒服的衣物、少量温水；小婴儿带上常用奶具</li>
+            <li>如果拍了咽部照片，存在手机里给医生看</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-num">04</div>
+          <h3>见到医生，这样沟通更高效</h3>
+          <ul>
+            <li>先说<strong>最主要的变化</strong>："发烧 3 天，昨天开始咳嗽加重"</li>
+            <li>说清楚时间线：什么时候开始、什么时候加重</li>
+            <li>如实告知用药情况和过敏史</li>
+            <li>主动问：可能是什么？需要做什么检查？在家怎么护理？什么情况要复诊？</li>
+            <li>听不懂就请医生再解释一遍，别不好意思</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="guide-note">
+        <strong>💡 一句话判断法：</strong>看<strong>精神状态</strong>和<strong>呼吸</strong>，比盯着体温计更重要。体温 39℃ 但退热后能玩能笑，往往不如 38℃ 却精神萎靡、呼吸费力来得紧急。退热的目标也是让孩子舒服，而非把数字降到正常。<SourceCite ids="nice-ng143,who-ari" />
+      </div>
+
+      <SourcesList ids="who-ari,imci-dehydration,nice-ng143,cap-2019,fever-grade,nasal-vs-dyspnea" title="本页判断标准的参考依据" />
+
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="disclaimer">
+        <strong>免责声明：</strong>本页为就医准备的一般性建议，不替代医疗判断。紧急情况下请以急救人员和医生的意见为准，立即拨打 120。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .emergency-banner {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--red-50);
+    border: 1px solid var(--red-100);
+    border-left: 4px solid var(--red-500);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .emergency-icon { font-size: 34px; line-height: 1; }
+  .emergency-banner h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; color: var(--red-700); }
+  .emergency-banner p { margin: 0; color: var(--red-900); font-size: 14.5px; line-height: 1.75; }
+  .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .guide-card { background: white; border: 1px solid var(--ink-200); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
+  .guide-num { font-size: 12.5px; font-weight: 800; color: var(--brand-600); margin-bottom: 8px; }
+  .guide-card h3 { margin: 0 0 14px; font-size: 18px; font-weight: 800; color: var(--ink-900); }
+  .guide-card ul { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.85; color: var(--ink-700); }
+  .guide-card li { margin-bottom: 4px; }
+  .guide-note { margin-top: 28px; background: var(--brand-50); border: 1px solid var(--brand-100); border-radius: var(--radius); padding: 20px 24px; color: var(--brand-800); font-size: 14.5px; line-height: 1.8; }
+  @media (max-width: 760px) { .guide-grid { grid-template-columns: 1fr; } }
+</style>
