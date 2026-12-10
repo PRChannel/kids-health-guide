@@ -217,11 +217,13 @@ const breathRef = [
     border-color: var(--brand-500);
     box-shadow: 0 0 0 3px rgba(47, 185, 104, 0.12);
   }
+  .tw .throat-option picture { display: block; }
   .tw .throat-option img {
     width: 100%;
     aspect-ratio: 5/4;
     object-fit: cover;
     display: block;
+    background: var(--brand-50);
   }
   .tw .throat-option-caption {
     padding: 9px 10px;
@@ -480,7 +482,10 @@ const breathRef = [
         s.options.forEach((o: any) => {
           const checked = state.throat === o.value;
           html += `<label class="throat-option${checked ? ' selected' : ''}">
-            <img src="${base}/images/throat/${o.img}.png" alt="${o.label}示意图" />
+            <picture>
+              <source srcset="${base}/images/throat/${o.img}.webp" type="image/webp" />
+              <img src="${base}/images/throat/${o.img}.png" alt="${o.label}示意图" loading="lazy" decoding="async" width="640" height="640" />
+            </picture>
             <div class="throat-option-caption">${o.label}</div>
             <input type="radio" name="q" value="${o.value}" ${checked ? 'checked' : ''} class="visually-hidden throat-radio" />
           </label>`;
