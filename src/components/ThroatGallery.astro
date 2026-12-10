@@ -54,11 +54,7 @@ const items: ThroatItem[] = [
 
   <div class="gallery-grid">
     {items.map((item) => (
-      <article class={`throat-card throat-${item.tone}`}>
-        <div class="throat-card-head">
-          <span class="tone-dot" aria-hidden="true"></span>
-          <h3>{item.title}</h3>
-        </div>
+      <article class="throat-card">
         <div class="throat-img-wrap">
           <picture>
             <source srcset={item.img.replace(/\.png$/, '.webp')} type="image/webp" />
@@ -66,6 +62,7 @@ const items: ThroatItem[] = [
           </picture>
         </div>
         <div class="throat-body">
+          <h3 class="throat-card-title">{item.title}</h3>
           <div class="throat-row">
             <span class="row-label">看到什么</span>
             <p>{item.look}</p>
@@ -119,36 +116,6 @@ const items: ThroatItem[] = [
 
   .throat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 
-  /* 每种情况一个辨识色：标题栏与标识点共用 */
-  .throat-normal  { --tone: #2f9e63; --tone-soft: #e8f6ee; }
-  .throat-viral   { --tone: #d98324; --tone-soft: #fdf1e2; }
-  .throat-bacterial { --tone: #d64545; --tone-soft: #fdecec; }
-  .throat-herpangina { --tone: #8b62c9; --tone-soft: #f2ecfb; }
-
-  .throat-card-head {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 14px 18px;
-    background: var(--tone-soft);
-    border-bottom: 1px solid var(--ink-200);
-  }
-  .tone-dot {
-    width: 10px;
-    height: 10px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--tone);
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7);
-  }
-  .throat-card-head h3 {
-    margin: 0;
-    font-size: 15.5px;
-    font-weight: 800;
-    color: var(--tone);
-    letter-spacing: -0.01em;
-  }
-
   .throat-img-wrap {
     position: relative;
     aspect-ratio: 5 / 4;
@@ -170,6 +137,14 @@ const items: ThroatItem[] = [
   }
 
   .throat-body { padding: 18px; }
+
+  .throat-card-title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink-900);
+    letter-spacing: -0.01em;
+  }
 
   .throat-row + .throat-row {
     margin-top: 14px;
