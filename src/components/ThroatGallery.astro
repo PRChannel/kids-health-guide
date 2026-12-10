@@ -58,7 +58,7 @@ const items: ThroatItem[] = [
         <div class="throat-img-wrap">
           <picture>
             <source srcset={item.img.replace(/\.png$/, '.webp')} type="image/webp" />
-            <img src={item.img} alt={`${item.title}示意图`} loading="lazy" decoding="async" width="640" height="640" />
+            <img src={item.img} alt={`${item.title}示意图`} loading="lazy" decoding="async" width="400" height="400" />
           </picture>
           <span class="throat-badge">{item.title}</span>
         </div>
