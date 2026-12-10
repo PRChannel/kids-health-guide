@@ -244,10 +244,23 @@ img {
   margin: 0;
 }
 
-.footer-bottom {
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 30px;
+  padding-top: 20px;
   border-top: 1px solid var(--ink-200);
-  margin-top: 32px;
-  padding-top: 18px;
+  font-size: 13.5px;
+}
+.footer-links strong { color: var(--ink-900); }
+.footer-links a { color: var(--brand-700); font-weight: 600; }
+.footer-links a:hover { color: var(--brand-900); }
+
+.footer-bottom {
+  margin-top: 16px;
+  padding-top: 4px;
   font-size: 12.5px;
   color: var(--ink-500);
   display: flex;
