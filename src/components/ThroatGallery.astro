@@ -55,12 +55,15 @@ const items: ThroatItem[] = [
   <div class="gallery-grid">
     {items.map((item) => (
       <article class={`throat-card throat-${item.tone}`}>
+        <div class="throat-card-head">
+          <span class="tone-dot" aria-hidden="true"></span>
+          <h3>{item.title}</h3>
+        </div>
         <div class="throat-img-wrap">
           <picture>
             <source srcset={item.img.replace(/\.png$/, '.webp')} type="image/webp" />
             <img src={item.img} alt={`${item.title}示意图`} loading="lazy" decoding="async" width="400" height="400" />
           </picture>
-          <span class="throat-badge">{item.title}</span>
         </div>
         <div class="throat-body">
           <div class="throat-row">
@@ -116,12 +119,41 @@ const items: ThroatItem[] = [
 
   .throat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 
+  /* 每种情况一个辨识色：标题栏与标识点共用 */
+  .throat-normal  { --tone: #2f9e63; --tone-soft: #e8f6ee; }
+  .throat-viral   { --tone: #d98324; --tone-soft: #fdf1e2; }
+  .throat-bacterial { --tone: #d64545; --tone-soft: #fdecec; }
+  .throat-herpangina { --tone: #8b62c9; --tone-soft: #f2ecfb; }
+
+  .throat-card-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 18px;
+    background: var(--tone-soft);
+    border-bottom: 1px solid var(--ink-200);
+  }
+  .tone-dot {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--tone);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7);
+  }
+  .throat-card-head h3 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--tone);
+    letter-spacing: -0.01em;
+  }
+
   .throat-img-wrap {
     position: relative;
     aspect-ratio: 5 / 4;
     background: var(--brand-50);
     overflow: hidden;
-    isolation: isolate;
   }
 
   .throat-img-wrap picture {
@@ -134,21 +166,7 @@ const items: ThroatItem[] = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* 白底示意图正片叠底融入淡绿底：图片区常驻淡绿背景，加载中也保持柔和底色 */
-    mix-blend-mode: multiply;
-  }
-
-  .throat-badge {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    background: rgba(255, 255, 255, 0.94);
-    color: var(--brand-700);
-    font-size: 12.5px;
-    font-weight: 800;
-    padding: 5px 12px;
-    border-radius: 999px;
-    box-shadow: var(--shadow-sm);
+    display: block;
   }
 
   .throat-body { padding: 18px; }
