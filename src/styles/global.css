@@ -526,7 +526,11 @@ section[id],
   border: 1px solid var(--ink-200);
   border-radius: var(--radius-sm);
   overflow: hidden;
+  table-layout: auto;
 }
+
+/* 三列表格用等宽固定布局：短表头/短内容不再被挤成竖排，长文本列仍有足够宽度 */
+.prose table:has(thead th:nth-child(3)) { table-layout: fixed; }
 
 .prose th,
 .prose td {
@@ -534,13 +538,18 @@ section[id],
   padding: 14px 18px;
   text-align: left;
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 
-/* 窄屏收紧字号与内边距，避免三列表格被压得竖排 */
+/* 表头文字不换行，杜绝"适用年龄"等短表头被拆成竖排 */
+.prose thead th { white-space: nowrap; }
+
+/* 窄屏收紧字号与内边距；表头允许折行，避免撑破容器 */
 @media (max-width: 640px) {
   .prose table { font-size: 13.5px; }
   .prose th,
   .prose td { padding: 10px 12px; }
+  .prose thead th { white-space: normal; }
 }
 
 .prose thead th {
