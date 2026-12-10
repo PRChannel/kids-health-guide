@@ -217,13 +217,14 @@ const breathRef = [
     border-color: var(--brand-500);
     box-shadow: 0 0 0 3px rgba(47, 185, 104, 0.12);
   }
-  .tw .throat-option picture { display: block; }
+  .tw .throat-option picture { display: block; background: var(--brand-50); }
   .tw .throat-option img {
     width: 100%;
     aspect-ratio: 5/4;
     object-fit: cover;
     display: block;
-    background: var(--brand-50);
+    /* 白底示意图正片叠底融入淡绿底，与疾病页画廊一致 */
+    mix-blend-mode: multiply;
   }
   .tw .throat-option-caption {
     padding: 9px 10px;
