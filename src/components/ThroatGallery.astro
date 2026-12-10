@@ -56,7 +56,10 @@ const items: ThroatItem[] = [
     {items.map((item) => (
       <article class={`throat-card throat-${item.tone}`}>
         <div class="throat-img-wrap">
-          <img src={item.img} alt={`${item.title}示意图`} loading="lazy" />
+          <picture>
+            <source srcset={item.img.replace(/\.png$/, '.webp')} type="image/webp" />
+            <img src={item.img} alt={`${item.title}示意图`} loading="lazy" decoding="async" width="640" height="640" />
+          </picture>
           <span class="throat-badge">{item.title}</span>
         </div>
         <div class="throat-body">
@@ -120,10 +123,18 @@ const items: ThroatItem[] = [
     overflow: hidden;
   }
 
+  .throat-img-wrap picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
   .throat-img-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* 图片未加载时显示柔和底色，避免加载慢时出现空白块 */
+    background: var(--brand-50);
   }
 
   .throat-badge {
