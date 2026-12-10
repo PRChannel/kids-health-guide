@@ -2,7 +2,7 @@
 // 肺部听诊音对比模块
 // 素材接入：把对应的音频文件放到 public/audio/ 目录，命名为下面 src 的路径即可自动生效。
 // 推荐格式：.mp3（兼容最好），单段 8–15 秒，采样率 44.1kHz。
-// 若文件不存在，播放器会显示「素材待补充」提示，不会报错。
+// 若加载失败，播放器会显示「加载失败，点此重试」，并把失败归因于网络，不误报素材缺失。
 
 interface SoundItem {
   id: string;
@@ -85,7 +85,7 @@ const sounds: SoundItem[] = [
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           <span>播放声音</span>
         </button>
-        <p class="sound-missing" data-missing hidden>🔇 这段音频素材待补充（见页面底部素材说明）</p>
+        <p class="sound-missing" data-missing hidden>🔇 加载失败，点此重试（若持续失败请检查网络）</p>
 
         <div class="sound-body">
           <p class="sound-desc">{s.desc}</p>
@@ -206,16 +206,18 @@ const sounds: SoundItem[] = [
     // 提供标题供 aria-label 使用
     btn.dataset.title = card.querySelector('h3')?.textContent || '声音';
 
-    // 预加载音频：首次点击时通常已可播放，避免被误判为"素材缺失"
+    // 预加载音频：首次点击时通常已可播放。预加载失败不代表素材缺失，
+    // 只记录状态，等用户点击时按真实结果处理，且始终保留重试入口。
     const preload = new Audio(btn.dataset.src!);
     preload.preload = 'auto';
     preload.load();
-    // 只有真实的网络/解码错误才标记素材缺失（readyState 0 且 networkState 3）
-    preload.addEventListener('error', () => { missing.hidden = false; });
 
     btn.addEventListener('click', async () => {
-      // 已确认素材缺失时不重复尝试
-      if (!missing.hidden) return;
+      // 上次播放失败过 → 重新加载再试，不把按钮永久锁死
+      if (!missing.hidden) {
+        missing.hidden = true;
+        preload.load();
+      }
 
       // 点的是当前正在播放的按钮 → 真暂停，保留进度，再点则续播
       if (currentAudio && currentBtn === btn && !currentAudio.paused) {
@@ -245,6 +247,7 @@ const sounds: SoundItem[] = [
 
       audio.onplaying = () => {
         missing.hidden = true;
+        missing.textContent = '🔇 加载失败，点此重试（若持续失败请检查网络）';
         btn.classList.add('is-playing');
         btn.querySelector('span')!.textContent = '暂停';
         btn.setAttribute('aria-label', `暂停${btn.dataset.title}`);
@@ -267,14 +270,19 @@ const sounds: SoundItem[] = [
         currentBtn = null;
       };
 
+      // 真实加载/解码失败时给出网络提示；可再次点击重试
+      audio.onerror = () => {
+        missing.hidden = false;
+        resetBtn(btn);
+      };
+
       try {
         await audio.play();
       } catch (err) {
-        // 浏览器自动播放策略拦截：不误报素材缺失，把按钮恢复供再次点击
+        // 浏览器自动播放策略拦截或切歌中断：不误报素材缺失，恢复按钮供再次点击
         resetBtn(btn);
         const name = (err as DOMException)?.name;
-        if (name !== 'NotAllowedError' && audio.error) {
-          // 真实加载/解码失败才提示素材缺失
+        if (name !== 'NotAllowedError' && name !== 'AbortError' && audio.error) {
           missing.hidden = false;
         }
       }
