@@ -192,19 +192,6 @@ img {
   background: var(--brand-50);
 }
 
-/* 主线入口：快速分诊用实底胶囊突出，成为视觉焦点 */
-.nav a.nav-primary {
-  color: white;
-  background: var(--brand-600);
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(31, 158, 87, 0.22);
-}
-.nav a.nav-primary:hover,
-.nav a.nav-primary[aria-current='page'] {
-  color: white;
-  background: var(--brand-700);
-}
-
 .nav-toggle {
   display: none;
   background: none;
