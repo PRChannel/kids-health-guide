@@ -121,6 +121,7 @@ const items: ThroatItem[] = [
     aspect-ratio: 5 / 4;
     background: var(--brand-50);
     overflow: hidden;
+    isolation: isolate;
   }
 
   .throat-img-wrap picture {
@@ -133,8 +134,8 @@ const items: ThroatItem[] = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* 图片未加载时显示柔和底色，避免加载慢时出现空白块 */
-    background: var(--brand-50);
+    /* 白底示意图正片叠底融入淡绿底：图片区常驻淡绿背景，加载中也保持柔和底色 */
+    mix-blend-mode: multiply;
   }
 
   .throat-badge {
