@@ -192,6 +192,9 @@ const breathRef = [
     border-radius: 999px; cursor: pointer;
   }
   .tw .tw-listen:hover { background: var(--brand-100); }
+  .tw .tw-listen[data-state='loading'] { opacity: 0.7; cursor: progress; }
+  .tw .tw-listen[data-state='playing'] { background: var(--brand-600); color: white; border-color: var(--brand-600); }
+  .tw .tw-listen[data-state='error'] { color: var(--red-700); background: var(--red-50); border-color: var(--red-100); }
 
   .tw .throat-options {
     display: grid;
@@ -657,18 +660,90 @@ const breathRef = [
       if (step > 0) { step--; render(true); }
     });
 
-    // 听诊试听：文件到位即播放；尚未提供素材时给出温和提示
+    // 听诊试听：在用户点击手势内同步触发加载/播放；加载与缓冲给出状态反馈，
+    // 只有真实加载失败才提示"重试"，绝不把网络慢或浏览器策略拦截误报成"素材缺失"。
+    const twAudioState = new Map<string, { audio: HTMLAudioElement; wired: boolean }>();
     let twAudio: HTMLAudioElement | null = null;
+
     body.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest('.tw-listen') as HTMLButtonElement | null;
       if (!btn) return;
       e.preventDefault();
       e.stopPropagation();
       const src = btn.dataset.audio || '';
-      if (twAudio) { twAudio.pause(); twAudio = null; }
-      twAudio = new Audio(src);
-      twAudio.onerror = () => { window.alert('这段听诊音素材还在准备中，敬请期待。您仍可根据文字描述选择。'); };
-      twAudio.play().catch(() => { window.alert('这段听诊音素材还在准备中，敬请期待。您仍可根据文字描述选择。'); });
+      if (!src) return;
+
+      // 每次都从当前 DOM 里找按钮：步骤重绘后旧节点会失效
+      const findBtn = () => document.querySelector<HTMLButtonElement>(`.tw-listen[data-audio="${src}"]`);
+
+      let entry = twAudioState.get(src);
+      if (!entry) {
+        const audio = new Audio(src);
+        audio.preload = 'auto';
+        entry = { audio, wired: false };
+        twAudioState.set(src, entry);
+      }
+      const audio = entry.audio;
+
+      if (!entry.wired) {
+        entry.wired = true;
+        audio.addEventListener('waiting', () => {
+          const b = findBtn();
+          if (b) { b.textContent = '缓冲中…'; b.dataset.state = 'loading'; }
+        });
+        audio.addEventListener('playing', () => {
+          const b = findBtn();
+          if (b) { b.textContent = '暂停'; b.dataset.state = 'playing'; }
+        });
+        audio.addEventListener('pause', () => {
+          const b = findBtn();
+          if (b) { b.textContent = '▶ 试听'; b.dataset.state = 'idle'; }
+        });
+        audio.addEventListener('ended', () => {
+          const b = findBtn();
+          if (b) { b.textContent = '▶ 试听'; b.dataset.state = 'idle'; }
+        });
+        audio.addEventListener('error', () => {
+          const b = findBtn();
+          if (b) { b.textContent = '加载失败·点此重试'; b.dataset.state = 'error'; }
+        });
+      }
+
+      // 同一段正在播放 → 暂停；再次点击则续播
+      if (twAudio === audio && !audio.paused) {
+        audio.pause();
+        return;
+      }
+      // 切到另一段：停掉上一段
+      if (twAudio && twAudio !== audio) twAudio.pause();
+      twAudio = audio;
+
+      // 上次加载失败后重试：重置媒体再加载
+      if (audio.error) audio.load();
+
+      btn.textContent = '加载中…';
+      btn.dataset.state = 'loading';
+
+      try {
+        // 必须在点击回调的同步调用栈里 play()，满足微信/移动浏览器的用户手势要求
+        const p = audio.play();
+        if (p && typeof (p as Promise<void>).catch === 'function') {
+          (p as Promise<void>).catch((err) => {
+            const b = findBtn();
+            if (!b) return;
+            const name = (err as DOMException)?.name;
+            // 被切歌中断或浏览器策略拦截：属于正常情况，恢复按钮供再次点击即可
+            if (name === 'AbortError' || name === 'NotAllowedError') {
+              b.textContent = '▶ 试听';
+              b.dataset.state = 'idle';
+            }
+            // 其余真实失败交给 error 事件显示"加载失败·点此重试"
+          });
+        }
+      } catch {
+        btn.textContent = '▶ 试听';
+        btn.dataset.state = 'idle';
+      }
     });
 
     render();
