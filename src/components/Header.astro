@@ -5,22 +5,18 @@ interface Props {
 const { activeNav = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 
-// 主线四步：症状自查 → 疾病百科 → 家庭护理 → 首页
-const primaryLinks = [
+// 按家长的决策路径排列，让导航顺序本身就有指导意义：
+// 先分诊 → 认识疾病 → 家庭护理 → 安全用药 → 避开误区 → 判断就医 → 核对依据
+const links = [
   { href: '', label: '首页', key: 'home' },
   { href: 'triage/', label: '症状自查', key: 'triage', primary: true },
   { href: 'diseases/', label: '疾病百科', key: 'diseases' },
   { href: 'care/', label: '家庭护理', key: 'care' },
-];
-
-// 次要内容收进「更多」，避免顶部一次铺开 8 项
-const moreLinks = [
   { href: 'medication/', label: '用药安全', key: 'medication' },
   { href: 'myths/', label: '常见误区', key: 'myths' },
   { href: 'doctor-guide/', label: '就医指南', key: 'doctor-guide' },
   { href: 'references/', label: '参考依据', key: 'references' },
 ];
-const moreActive = moreLinks.some((l) => l.key === activeNav);
 ---
 
 <header class="site-header">
@@ -37,7 +33,7 @@ const moreActive = moreLinks.some((l) => l.key === activeNav);
     </button>
 
     <nav class="nav" id="main-nav" aria-label="主导航">
-      {primaryLinks.map((link) => (
+      {links.map((link) => (
         <a
           class={link.primary ? 'nav-primary' : undefined}
           href={`${base}/${link.href}`}
@@ -46,31 +42,6 @@ const moreActive = moreLinks.some((l) => l.key === activeNav);
           {link.label}
         </a>
       ))}
-
-      <div class="nav-more">
-        <button
-          class="nav-more-btn"
-          id="nav-more-btn"
-          aria-expanded="false"
-          aria-controls="nav-more-menu"
-          aria-current={moreActive ? 'page' : undefined}
-        >
-          更多
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </button>
-        <div class="nav-more-menu" id="nav-more-menu">
-          {moreLinks.map((link) => (
-            <a
-              href={`${base}/${link.href}`}
-              aria-current={activeNav === link.key ? 'page' : undefined}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </div>
     </nav>
   </div>
 </header>
@@ -78,8 +49,6 @@ const moreActive = moreLinks.some((l) => l.key === activeNav);
 <script>
   const toggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('main-nav');
-  const moreBtn = document.getElementById('nav-more-btn');
-  const moreMenu = document.getElementById('nav-more-menu');
 
   if (toggle && nav) {
     toggle.addEventListener('click', () => {
@@ -93,24 +62,5 @@ const moreActive = moreLinks.some((l) => l.key === activeNav);
         toggle.setAttribute('aria-expanded', 'false');
       })
     );
-  }
-
-  // 「更多」下拉：点击展开/收起，点击外部或按 Esc 关闭
-  if (moreBtn && moreMenu) {
-    const setOpen = (open: boolean) => {
-      moreMenu.setAttribute('data-open', String(open));
-      moreBtn.setAttribute('aria-expanded', String(open));
-    };
-    moreBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = moreMenu.getAttribute('data-open') === 'true';
-      setOpen(!open);
-    });
-    document.addEventListener('click', (e) => {
-      if (!(moreBtn.parentElement as HTMLElement)?.contains(e.target as Node)) setOpen(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') setOpen(false);
-    });
   }
 </script>
