@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL;
 // 先分诊 → 认识疾病 → 家庭护理 → 安全用药 → 避开误区 → 判断就医 → 核对依据
 const links = [
   { href: '', label: '首页', key: 'home' },
-  { href: 'triage/', label: '症状自查', key: 'triage', primary: true },
+  { href: 'triage/', label: '症状自查', key: 'triage' },
   { href: 'diseases/', label: '疾病百科', key: 'diseases' },
   { href: 'care/', label: '家庭护理', key: 'care' },
   { href: 'medication/', label: '用药安全', key: 'medication' },
@@ -35,7 +35,6 @@ const links = [
     <nav class="nav" id="main-nav" aria-label="主导航">
       {links.map((link) => (
         <a
-          class={link.primary ? 'nav-primary' : undefined}
           href={`${base}/${link.href}`}
           aria-current={activeNav === link.key ? 'page' : undefined}
         >
