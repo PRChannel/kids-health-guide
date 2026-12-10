@@ -217,24 +217,42 @@ const breathRef = [
     border-color: var(--brand-500);
     box-shadow: 0 0 0 3px rgba(47, 185, 104, 0.12);
   }
+  /* 四种咽喉情况各配一个辨识色（图片自带淡绿底，无需叠色） */
+  .tw .tone-normal    { --tone: #2f9e63; --tone-soft: #e8f6ee; }
+  .tw .tone-viral     { --tone: #d98324; --tone-soft: #fdf1e2; }
+  .tw .tone-bacterial { --tone: #d64545; --tone-soft: #fdecec; }
+  .tw .tone-herpangina{ --tone: #8b62c9; --tone-soft: #f2ecfb; }
   .tw .throat-option picture { display: block; background: var(--brand-50); }
   .tw .throat-option img {
     width: 100%;
     aspect-ratio: 5/4;
     object-fit: cover;
     display: block;
-    /* 白底示意图正片叠底融入淡绿底，与疾病页画廊一致 */
-    mix-blend-mode: multiply;
   }
   .tw .throat-option-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     padding: 9px 10px;
     font-size: 12.5px;
     font-weight: 700;
-    color: var(--ink-800);
+    color: var(--tone);
+    background: var(--tone-soft);
     text-align: center;
     border-top: 1px solid var(--ink-100);
   }
-  .tw .throat-option.selected .throat-option-caption { color: var(--brand-700); }
+  .tw .throat-option-caption .tone-dot {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+  .tw .throat-option.selected {
+    border-color: var(--tone);
+    box-shadow: 0 0 0 3px var(--tone-soft);
+  }
 
   .tw .breath-ref {
     border-top: 1px solid var(--ink-200);
@@ -482,12 +500,12 @@ const breathRef = [
         html += `<div class="throat-options">`;
         s.options.forEach((o: any) => {
           const checked = state.throat === o.value;
-          html += `<label class="throat-option${checked ? ' selected' : ''}">
+          html += `<label class="throat-option tone-${o.img}${checked ? ' selected' : ''}">
             <picture>
               <source srcset="${base}/images/throat/${o.img}.webp" type="image/webp" />
               <img src="${base}/images/throat/${o.img}.png" alt="${o.label}示意图" loading="lazy" decoding="async" width="400" height="400" />
             </picture>
-            <div class="throat-option-caption">${o.label}</div>
+            <div class="throat-option-caption"><span class="tone-dot" aria-hidden="true"></span>${o.label}</div>
             <input type="radio" name="q" value="${o.value}" ${checked ? 'checked' : ''} class="visually-hidden throat-radio" />
           </label>`;
         });
