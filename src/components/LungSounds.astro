@@ -200,13 +200,22 @@ const sounds: SoundItem[] = [
   }
 
   document.querySelectorAll<HTMLButtonElement>('[data-play]').forEach((btn) => {
+    const card = btn.closest('[data-sound-card]') as HTMLElement;
+    const missing = card.querySelector<HTMLElement>('[data-missing]')!;
+
     // 提供标题供 aria-label 使用
-    btn.dataset.title = btn.querySelector('span')?.textContent
-      ? (btn.closest('[data-sound-card]')?.querySelector('h3')?.textContent || '声音')
-      : '声音';
+    btn.dataset.title = card.querySelector('h3')?.textContent || '声音';
+
+    // 预加载音频：首次点击时通常已可播放，避免被误判为"素材缺失"
+    const preload = new Audio(btn.dataset.src!);
+    preload.preload = 'auto';
+    preload.load();
+    // 只有真实的网络/解码错误才标记素材缺失（readyState 0 且 networkState 3）
+    preload.addEventListener('error', () => { missing.hidden = false; });
 
     btn.addEventListener('click', async () => {
-      const card = btn.closest('[data-sound-card]') as HTMLElement;
+      // 已确认素材缺失时不重复尝试
+      if (!missing.hidden) return;
 
       // 点的是当前正在播放的按钮 → 真暂停，保留进度，再点则续播
       if (currentAudio && currentBtn === btn && !currentAudio.paused) {
@@ -228,11 +237,14 @@ const sounds: SoundItem[] = [
       }
       if (currentBtn) resetBtn(currentBtn);
 
-      const audio = new Audio(btn.dataset.src!);
+      // 直接复用预加载实例，避免新建导致首次点击失败
+      const audio = preload;
+      audio.currentTime = 0;
       currentAudio = audio;
       currentBtn = btn;
 
       audio.onplaying = () => {
+        missing.hidden = true;
         btn.classList.add('is-playing');
         btn.querySelector('span')!.textContent = '暂停';
         btn.setAttribute('aria-label', `暂停${btn.dataset.title}`);
@@ -254,17 +266,17 @@ const sounds: SoundItem[] = [
         currentAudio = null;
         currentBtn = null;
       };
-      audio.onerror = () => {
-        const missing = card.querySelector<HTMLElement>('[data-missing]');
-        if (missing) missing.hidden = false;
-        resetBtn(btn);
-      };
 
       try {
         await audio.play();
-      } catch {
-        const missing = card.querySelector<HTMLElement>('[data-missing]');
-        if (missing) missing.hidden = false;
+      } catch (err) {
+        // 浏览器自动播放策略拦截：不误报素材缺失，把按钮恢复供再次点击
+        resetBtn(btn);
+        const name = (err as DOMException)?.name;
+        if (name !== 'NotAllowedError' && audio.error) {
+          // 真实加载/解码失败才提示素材缺失
+          missing.hidden = false;
+        }
       }
     });
   });
