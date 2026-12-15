@@ -27,7 +27,7 @@ const canonicalURL = siteConfigured ? new URL(Astro.url.pathname, Astro.site) : 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1f9e57" />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
     <title>{title}</title>
 
     {/* 社交分享与规范链接：site 配置为真实域名后才输出绝对 URL */}

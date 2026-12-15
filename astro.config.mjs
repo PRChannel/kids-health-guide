@@ -1,16 +1,15 @@
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages 部署配置
-// 仓库名固定为 kids-health-guide，线上地址形如 https://<用户名>.github.io/kids-health-guide/
-// 用户名在 GitHub Actions 里从 GITHUB_REPOSITORY（owner/repo）自动推导，本地默认占位。
-// 占位时页面会跳过 canonical / og:url，避免生成错误的绝对链接。
-const REPO_NAME = 'kids-health-guide';
-const repoOwner = (process.env.GITHUB_REPOSITORY || '').split('/')[0];
-const USERNAME = process.env.GH_USERNAME || repoOwner || 'your-github-username';
+// 自定义域名部署：https://kids.net487.com
+// GitHub Pages 项目站绑定自定义域名后，域名根对应构建产物根，
+// 因此 base 必须为 '/'（否则 CSS/图片路径带 /kids-health-guide 前缀会 404）。
+// 域名与仓库根路径一一对应，访问 github.io 会自动跳转到自定义域名。
 
 export default defineConfig({
-  site: `https://${USERNAME}.github.io`,
-  base: `/${REPO_NAME}`,
+  site: 'https://kids.net487.com',
+  // base 留空：这样全站 `${base}/xxx` 拼成 '/xxx'，不会出现 '//xxx' 双斜杠。
+  // Astro 要求 base 以 / 开头或为空，空值等价于站点根。
+  base: '',
   output: 'static',
   markdown: {
     shikiConfig: {

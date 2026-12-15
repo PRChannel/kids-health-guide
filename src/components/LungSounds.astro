@@ -14,7 +14,7 @@ interface SoundItem {
   tone: 'normal' | 'rales' | 'wheeze' | 'rhonchi';
 }
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const sounds: SoundItem[] = [
   {

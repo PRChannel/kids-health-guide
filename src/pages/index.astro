@@ -4,7 +4,7 @@ import TriageWizard from '../components/TriageWizard.astro';
 import DiseaseCard from '../components/DiseaseCard.astro';
 import { getCollection } from 'astro:content';
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const allDiseases = (await getCollection('diseases')).sort((a, b) => a.data.order - b.data.order);
 ---
 

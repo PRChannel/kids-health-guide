@@ -1,5 +1,5 @@
 ---
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // 儿童安静状态下呼吸频率参考（次/分钟），超过上限即为呼吸增快
 // 前 3 档为 WHO 儿童疾病综合管理（IMCI）官方筛查标准，是最公认的判定线

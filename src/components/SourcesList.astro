@@ -10,7 +10,7 @@ interface Props {
   title?: string;
 }
 const { ids, title = '本页内容的参考依据' } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const list = ids.split(',').map((s) => s.trim()).filter((id) => sourceMap[id])
   .sort((a, b) => sourceNo(a) - sourceNo(b));
 ---

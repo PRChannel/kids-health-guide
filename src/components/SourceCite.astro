@@ -10,7 +10,7 @@ interface Props {
   ids: string;
 }
 const { ids } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const list = ids.split(',').map((s) => s.trim()).filter((id) => sourceMap[id]);
 ---
 {list.length > 0 && <span class="cite-group">{list.map((id) => (

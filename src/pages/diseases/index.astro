@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DiseaseCard from '../../components/DiseaseCard.astro';
 import { getCollection } from 'astro:content';
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const diseases = (await getCollection('diseases')).sort((a, b) => a.data.order - b.data.order);
 ---
 
